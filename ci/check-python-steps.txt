@@ -101,6 +101,7 @@ python3 -W ignore tools/test_tv_sched_trace.py
 python3 tools/test_check_parallel.py
 python3 ci/test_tv_session.py
 python3 ci/test_source_bundle.py
+python3 ci/test_rust_repro.py
 python3 ci/test_renderer_sources.py
 python3 ci/test_shipped_faces.py
 # The restructure's structure gates (spec §15.2): greps with counted allowlists under

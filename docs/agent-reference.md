@@ -104,6 +104,13 @@ the pinned Sentry Native cross-build), and `sshpass` (Homebrew; deploy/run use y
   runtime major-selected table returning: this picks between two ABIs of ONE version at COMPILE
   time, on evidence the compiler holds — and deriving the second half is what found
   `AVSubtitleRect` modelled with `flags` in the wrong place.
+- ARM Cargo builds run through `ci/rust_repro.py`. It fetches locked inputs first (honouring
+  Cargo's offline/source-replacement configuration), then normalizes dependency paths to
+  `/cargo/<name>-<version>`, project paths to `/plxnative`, and Rust library paths to
+  `/rustc/<compiler-revision>/library`. Source-archive builds take the commit identity from `SOURCE-MANIFEST.json`;
+  ordinary checkouts take it from Git. Both show the first seven commit characters. This avoids
+  path and identity differences; complete package reproducibility still requires comparing the
+  actual artifacts. The launcher leaves codegen flags, toolchain and dependency versions intact.
 - **`ARM_PROFILE` — which cargo profile the ARM build uses.** A plain local `make` / `make deploy`
   builds the staticlib and the storage helper with `[profile.tvdev]` (`inherits = "release"`,
   `lto = "off"`, `codegen-units = 16`), because the fat-LTO `release` profile that keeps the binary

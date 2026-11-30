@@ -312,9 +312,9 @@ class Cargo:
             e["CARGO_TARGET_DIR"] = self.cfg["TEST_FAST_TDIR"]
         return e
 
-    def run(self, args, env, what: str, check: bool = True, toolchain: str | None = None):
+    def run(self, args, env, what: str, check: bool = True, toolchain: str | None = None, prefix=()):
         t0 = time.monotonic()
-        proc = subprocess.run(["cargo", toolchain or self.toolchain, *args], cwd=self.cwd, env=env,
+        proc = subprocess.run([*prefix, "cargo", toolchain or self.toolchain, *args], cwd=self.cwd, env=env,
                               capture_output=True, text=True)
         secs = time.monotonic() - t0
         if check and proc.returncode != 0:
@@ -645,7 +645,8 @@ class Bench:
                 env[k] = v
         os.utime(self.repo / TOUCH_FILE, None)
         secs, _ = self.cargo.run(arm_argv(self.cfg), env, "ARM staticlib rebuild",
-                                 toolchain="+" + self.cfg["RUST_TOOLCHAIN"])
+                                 toolchain="+" + self.cfg["RUST_TOOLCHAIN"],
+                                 prefix=[sys.executable, str(self.repo / "ci/rust_repro.py")])
         lib = self.repo / self.cfg["RUST_LIB"]
         if not lib.is_file():
             raise BenchError(f"ARM staticlib rebuild: {self.cfg['RUST_LIB']} missing after cargo succeeded")

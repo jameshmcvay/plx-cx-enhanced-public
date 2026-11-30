@@ -168,6 +168,9 @@ class Sandbox:
         for rel, body in SRC_FILES.items():
             (self.repo / rel).parent.mkdir(parents=True, exist_ok=True)
             (self.repo / rel).write_text(body)
+        (self.repo / "ci").mkdir()
+        (self.repo / "ci/rust_repro.py").write_text(
+            "import os, sys\nos.execvp(sys.argv[1], sys.argv[1:])\n")
         (self.repo / "Makefile").write_text(SCRATCH_MAKEFILE)
         (self.repo / "tools").mkdir()
         shutil.copy(ROOT / "tools" / "cargo-test-parallel.py", self.repo / "tools" / "cargo-test-parallel.py")

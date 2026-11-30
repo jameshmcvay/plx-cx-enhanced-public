@@ -260,14 +260,27 @@ fn triplet(pkg: &str) -> (u64, u64, u64) {
 /// between two releases reports the identical `X.Y.0-dev`.
 ///
 /// Best-effort and NOT [`emit_version`]'s contract: a release source package (`docs/distribution.md`
-/// publishes one per release) has no `.git` at all and must still build, so a failed `git` falls
-/// back to `"unknown"` rather than failing the build the way an unparsable `Cargo.toml` version
-/// does. Re-run on whatever moves this WORKTREE's `HEAD` — a commit, checkout or rebase all touch
+/// publishes one per release) has no `.git`: the ARM build launcher supplies its manifest
+/// identity through `PLX_SOURCE_COMMIT`. Unidentified source still falls back to `"unknown"`.
+/// A supplied but malformed archive identity is an error, never a silently incorrect label.
+/// Re-run on whatever moves this WORKTREE's `HEAD` — a commit, checkout or rebase all touch
 /// its reflog — via `git rev-parse --git-path`, which resolves `logs/HEAD`/`HEAD` under the linked
 /// worktree's own `.git/worktrees/<name>/`, not the main checkout's; watching the wrong one would
 /// silently miss every commit made from here.
 fn emit_build_sha() {
-    let sha = git_short_sha().unwrap_or_else(|| "unknown".into());
+    println!("cargo:rerun-if-env-changed=PLX_SOURCE_COMMIT");
+    let sha = match std::env::var("PLX_SOURCE_COMMIT") {
+        Ok(commit) => {
+            assert!(
+                commit.len() == 40
+                    && commit.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b)),
+                "PLX_SOURCE_COMMIT must be a full lowercase Git commit"
+            );
+            commit[..7].to_owned()
+        }
+        Err(std::env::VarError::NotPresent) => git_short_sha().unwrap_or_else(|| "unknown".into()),
+        Err(error) => panic!("invalid PLX_SOURCE_COMMIT: {error}"),
+    };
     println!("cargo:rustc-env=PLX_BUILD_SHA={sha}");
     for rel in ["logs/HEAD", "HEAD"] {
         // Only a file that exists: a MISSING rerun-if-changed path is stale on every invocation
@@ -281,7 +294,7 @@ fn emit_build_sha() {
 
 fn git_short_sha() -> Option<String> {
     let out = Command::new("git")
-        .args(["rev-parse", "--short", "HEAD"])
+        .args(["rev-parse", "HEAD"])
         .output()
         .ok()?;
     if !out.status.success() {
@@ -289,7 +302,7 @@ fn git_short_sha() -> Option<String> {
     }
     let sha = String::from_utf8(out.stdout).ok()?;
     let sha = sha.trim();
-    (!sha.is_empty()).then(|| sha.to_string())
+    (sha.len() == 40 && sha.bytes().all(|b| b.is_ascii_hexdigit())).then(|| sha[..7].to_owned())
 }
 
 /// The absolute path `git` resolves `<rel>` (a path inside `.git`) to for the CURRENT worktree.
