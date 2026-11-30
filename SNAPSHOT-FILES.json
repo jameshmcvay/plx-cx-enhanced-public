@@ -241,11 +241,6 @@
     "bytes": 3957,
     "executable": false
   },
-  ".github/dependabot.yml": {
-    "sha256": "fe6a7deb336fae06d7a5c86a220a5b5b13c2adfb3909677b1982c7e56658e3c6",
-    "bytes": 5273,
-    "executable": false
-  },
   ".github/workflows/build-bench.yml": {
     "sha256": "78c22a1a9e6eafaf53bd13557bc46fff6bcaa1436836dd7fdb502fc54556fcd9",
     "bytes": 16599,
@@ -377,8 +372,8 @@
     "executable": false
   },
   "PUBLIC-EXPORT.md": {
-    "sha256": "2adebdf6be40df67d84b39f2add81dcba0215947c994e0ce5af3f077e8d0d2a9",
-    "bytes": 3781,
+    "sha256": "ac1f8eee2282d5783777f73c6da76b13b678b4e616d51b7cdf3915e98dcc728b",
+    "bytes": 3909,
     "executable": false
   },
   "PUBLICATION-SNAPSHOT.md": {
@@ -1502,8 +1497,8 @@
     "executable": false
   },
   "ci/test_ci_workflows.py": {
-    "sha256": "08561163a9faa652e5b968b62fc5bce47f0cfbe12eaa81cb8dd26d5e5244afb9",
-    "bytes": 75748,
+    "sha256": "23b7eb7922d6219e6550c1d90525efd3357be91eb1c39920a320deb665f4a697",
+    "bytes": 75770,
     "executable": false
   },
   "ci/test_cold_store.py": {
@@ -1597,8 +1592,8 @@
     "executable": false
   },
   "ci/test_fork_contact.py": {
-    "sha256": "d66fd58ea12cb3e7ad1af359ff236d7889e98912ec8b803906ecbab59518922f",
-    "bytes": 3548,
+    "sha256": "318243a9b24979cb75b4344515ae445bfc75aac89f0db6ded59abeff21cd4273",
+    "bytes": 3903,
     "executable": false
   },
   "ci/test_gen_notices.py": {
@@ -3082,8 +3077,8 @@
     "executable": false
   },
   "docs/public-destinations.md": {
-    "sha256": "c17c196e8c58712d7b9003245e3ba13f972583a5060c3bf55bb3e78a7c1b4053",
-    "bytes": 2488,
+    "sha256": "9c515a0117edbc97258f2df9ac96f3465b13c73772b4508e23be22ad7cb9f2d8",
+    "bytes": 2707,
     "executable": false
   },
   "docs/public-export-gates.md": {
@@ -13444,6 +13439,11 @@
   "tools/watchlist_captures.py": {
     "sha256": "3661ef1a641beacf1c024343068e3d21d8e70b61e575b6f0a5e523d2c008df68",
     "bytes": 10734,
+    "executable": false
+  },
+  "ci/dependabot.disabled.yml": {
+    "sha256": "3a1d130cf0e34a2184fe4567a027fd2cd37099af0ace1ea97bbb1056d38879a8",
+    "bytes": 5418,
     "executable": false
   }
 }

@@ -1,3 +1,5 @@
+# Inactive recipe retained for review. GitHub does not read this path.
+# Moving this to .github/dependabot.yml requires separate owner approval.
 # Dependabot version updates. Every PR it opens is squash-merged like any other (AGENTS.md), so the
 # commit-message prefix below only has to read like the repo's own "Area: change" subjects.
 #
