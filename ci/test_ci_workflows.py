@@ -543,8 +543,8 @@ class ToolchainPin(unittest.TestCase):
     # (ci/gen-third-party-notices.py checks them against the pin, and --derive-toolchain rewrites them).
     DERIVED = {"rust-modules/rust-toolchain.toml", "ci/third-party-crates.json", "THIRD-PARTY-NOTICES.md"}
 
-    def test_dependabot_bumps_the_toolchain_file(self):
-        body = (ROOT / ".github/dependabot.yml").read_text()
+    def test_inactive_dependabot_recipe_preserves_toolchain_update(self):
+        body = (ROOT / "ci/dependabot.disabled.yml").read_text()
         entry = body[body.index("- package-ecosystem: rust-toolchain"):]
         entry = entry[:entry.index("\n\n")]
         self.assertIn("directory: /rust-modules", entry)

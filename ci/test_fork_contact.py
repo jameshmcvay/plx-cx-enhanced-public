@@ -28,6 +28,12 @@ class ForkContact(unittest.TestCase):
 
 
 class StagingDestinations(unittest.TestCase):
+    def test_dependabot_version_updates_require_separate_activation(self):
+        # GitHub runs Dependabot even when repository Actions are disabled.
+        for name in ("dependabot.yml", "dependabot.yaml"):
+            self.assertFalse((ROOT / ".github" / name).exists(), name)
+        self.assertTrue((ROOT / "ci/dependabot.disabled.yml").is_file())
+
     def test_nightly_commands_advertise_nothing_and_do_not_query_github(self):
         import nightly
         with patch.object(nightly, "_nightly_releases", side_effect=AssertionError("staging queried GitHub")):

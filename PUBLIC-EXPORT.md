@@ -5,7 +5,8 @@ No private Git history, ignored inputs, installers, firmware, credentials or
 workspace backups were copied. The owner approved publication to [https://github.com/jameshmcvay/plx-cx-enhanced-public](https://github.com/jameshmcvay/plx-cx-enhanced-public)
 on 30 November 2026. All GitHub workflow jobs are
 explicitly disabled, including release, Pages, nightly and reusable build jobs.
-The site CNAME is an invalid placeholder. Do not enable workflows wholesale.
+Dependabot’s version-update recipe is retained at `ci/dependabot.disabled.yml`,
+outside GitHub’s active configuration path. The site CNAME is an invalid placeholder. Do not enable workflows wholesale.
 
 See the [combined export review](docs/public-export-review.md) for the concrete
 remaining issues and publication order, and the [publication checklist](docs/publication-checklist.md)

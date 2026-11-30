@@ -1,7 +1,9 @@
 # Public staging destinations
 
 The source repository is public. No website, installer, update feed or reporting
-service is activated by source publication. All workflow jobs remain disabled.
+service is activated by source publication. All workflow jobs remain disabled. Dependabot version updates are disabled separately:
+its retained recipe lives at `ci/dependabot.disabled.yml`, outside GitHub’s active
+configuration paths. Repository Actions settings alone do not disable Dependabot.
 
 ## Unconfigured fork services
 
