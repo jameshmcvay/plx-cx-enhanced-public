@@ -1,0 +1,5 @@
+obj-m += cx_usb_probe.o
+obj-m += cx_usb_hold.o
+obj-m += cx_usb_config_probe.o
+obj-m += cx_usb_config_guard.o
+ccflags-y += -I$(srctree)

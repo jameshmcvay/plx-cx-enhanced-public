@@ -1,0 +1,12 @@
+{
+  "id": "nz.jhm.tvenhancements",
+  "version": "0.1.0",
+  "vendor": "James McVay",
+  "type": "web",
+  "main": "index.html",
+  "title": "TV Enhancements",
+  "icon": "icon.png",
+  "resolution": "1920x1080",
+  "appDescription": "Personal CX enhancement controls",
+  "disableBackHistoryAPI": true
+}

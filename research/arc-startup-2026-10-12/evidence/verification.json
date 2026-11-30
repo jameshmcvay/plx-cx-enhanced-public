@@ -1,0 +1,21 @@
+{
+  "actual_arm_thumb_cases_passed": 256,
+  "checks": [
+    "native connection function at two ASLR bases; unchanged disconnect-cleanup helper modeled",
+    "all callee-saved registers and stack preserved",
+    "8-byte stack alignment at external calls",
+    "connection failures preserve native return and skip repair",
+    "SPDIF and PCM paths unchanged",
+    "ARC ES success clears exact renderer protection after native connect",
+    "changes confined to guarded hook, zero padding and RX segment sizes"
+  ],
+  "hardware": "PASS: 10 synthetic starts (AC3 4, EAC3 4, DTS 2), followed by owner-confirmed normal movie audio on first start.",
+  "evidence": "evidence/verified-candidate-starts.json",
+  "matched_control": "Layer6c in same app jail failed 2/4 starts: AC3 second start and EAC3 second start had protection=1, output=0.",
+  "scope": "LG CX firmware 04.64.00, active cap14 DSP/kernel stack, volatile per-app library/plugin/cache views. No cold-boot qualification or packaged activator update.",
+  "user_confirmation": {
+    "date": "2026-10-12",
+    "statement": "yep it worked",
+    "context": "Fresh movie playback on restored normal no-FPS package with volatile correction active."
+  }
+}

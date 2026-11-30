@@ -1,0 +1,21 @@
+{
+  "id": "com.beb.plxnative",
+  "version": "0.10.0",
+  "vendor": "beb",
+  "type": "native",
+  "main": "plxnative",
+  "title": "Plx",
+  "appDescription": "Native Plex client with LG CX enhancements - not affiliated with Plex or LG",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "iconColor": "#0d1519",
+  "splashBackground": "splash.png",
+  "nativeLifeCycleInterfaceVersion": 2,
+  "handlesRelaunch": false,
+  "transparent": true,
+  "requiredMemory": 160,
+  "requiredPermissions": [
+    "database.operation",
+    "securitykey.operation"
+  ]
+}

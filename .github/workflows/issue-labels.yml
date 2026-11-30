@@ -1,0 +1,91 @@
+name: Issue labels
+
+# Labels issues as they are filed: one kind (bug / enhancement), the areas it is about,
+# and `user-report` when the author is not a maintainer. The rules, the fallback and what is never
+# added are in ci/label-issue.py. Labels are only added, never removed.
+#
+# `edited` is handled only for an issue that still has no labels, so retitling an issue does not
+# keep piling labels on, and a label a maintainer removed stays removed.
+#
+# Run by hand to backfill: `issues` takes issue numbers separated by spaces, or `unlabeled` for
+# every open issue that has no labels yet.
+#
+# The issue text is never interpolated into a shell line; the script reads it from the API, and
+# whatever the model answers is filtered down to the repository's own labels before anything is
+# written. The token can write issues and nothing else.
+#
+# Claude Haiku picks the labels through the Anthropic API. The job holds no API key: it signs in with
+# Workload Identity Federation (the `id-token: write` permission below; ci/label-issue.py exchanges
+# GitHub's identity token for a short-lived Anthropic token). The federation rule's ids are not
+# secrets; they live in the repository VARIABLES ANTHROPIC_FEDERATION_RULE_ID,
+# ANTHROPIC_ORGANIZATION_ID, ANTHROPIC_SERVICE_ACCOUNT_ID and, if the rule covers several
+# workspaces, ANTHROPIC_WORKSPACE_ID. The rule should accept only this repository's default branch.
+# There is no keyword fallback: when sign-in or the model fails, only `user-report` is added and the
+# job FAILS, so a broken rule shows up as a red run instead of weeks of silently wrong labels.
+
+on:
+  issues:
+    types: [opened, reopened, edited]
+  workflow_dispatch:
+    inputs:
+      issues:
+        description: Issue numbers separated by spaces, or `unlabeled`.
+        required: true
+        type: string
+      dry_run:
+        description: Print the labels that would be added and change nothing.
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  issues: write
+  id-token: write
+
+concurrency:
+  group: issue-labels-${{ github.event.issue.number || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  label:
+    # Public staging export: every workflow job is intentionally disabled.
+    if: ${{ false }}
+    name: label issues
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: |
+            ci/label-issue.py
+          sparse-checkout-cone-mode: false
+      - name: Label
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
+          EVENT: ${{ github.event_name }}
+          ACTION: ${{ github.event.action }}
+          ISSUE: ${{ github.event.issue.number }}
+          INPUT_ISSUES: ${{ inputs.issues }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            [ "$DRY_RUN" = "true" ] && args+=(--dry-run)
+            for n in $INPUT_ISSUES; do
+              case "$n" in
+                unlabeled) args+=(--unlabeled) ;;
+                *[!0-9]*|'') echo "not an issue number: $n" >&2; exit 1 ;;
+                *) args+=(--issue "$n") ;;
+              esac
+            done
+          else
+            args+=(--issue "$ISSUE")
+            [ "$ACTION" = "edited" ] && args+=(--only-if-unlabeled)
+          fi
+          python3 ci/label-issue.py "${args[@]}"

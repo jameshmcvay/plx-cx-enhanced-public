@@ -1,0 +1,444 @@
+{
+  "schema": 1,
+  "source_repository": "jameshmcvay/plx-cx-enhanced",
+  "source_commit": "8fe21c089335f6ea8cf842dad2dd20e1d005e0e5",
+  "upstream_repository": "GLinnik21/plx-native",
+  "export_type": "fresh-history-local-staging",
+  "remote_created": false,
+  "workflow_jobs_disabled": true,
+  "not_a_release": true,
+  "build_verification": "NOT_RUN",
+  "copied_regular_files": 2672,
+  "relative_symlinks": [
+    {
+      "path": ".claude/agents/doc-claim-auditor.md",
+      "target": "../../.agents/agents/doc-claim-auditor.md"
+    },
+    {
+      "path": ".claude/agents/fw-compat-reviewer.md",
+      "target": "../../.agents/agents/fw-compat-reviewer.md"
+    },
+    {
+      "path": ".claude/agents/pr-reviewer.md",
+      "target": "../../.agents/agents/pr-reviewer.md"
+    },
+    {
+      "path": ".claude/skills",
+      "target": "../.agents/skills"
+    }
+  ],
+  "omitted": [
+    {
+      "path": "docs/plex-openapi.json",
+      "reason": "Optional upstream API reference contains credential-shaped sample data."
+    }
+  ],
+  "transformations": [
+    {
+      "path": ".agents/skills/fleet-plan/SKILL.md",
+      "source_sha256": "6313729f1ab22678b22088660d8b8c5976db1bb83fdabe3e98e6089f9b7bf8a7",
+      "operations": [
+        "Replace documentation host paths/LAN addresses with examples; historical measurements are not revalidated"
+      ]
+    },
+    {
+      "path": ".agents/skills/setup-environment/SKILL.md",
+      "source_sha256": "e7dbf702a047f18ec2d2c83b0c2db0b64025ddcaa3c3a36bf6c1415b1203785b",
+      "operations": [
+        "Replace documentation host paths/LAN addresses with examples; historical measurements are not revalidated"
+      ]
+    },
+    {
+      "path": ".github/workflows/build-bench.yml",
+      "source_sha256": "1adc18f7b6c3436e9d235a5c3a311a9fa4e1de589cd9f4f81dcbae48e50a7f11",
+      "operations": [
+        "Disable every workflow job with an unconditional false condition"
+      ]
+    },
+    {
+      "path": ".github/workflows/build-package.yml",
+      "source_sha256": "12c484c407f715154292e5525dcf7f930c5c93396410dbe5b7f08fc6cf1a5235",
+      "operations": [
+        "Disable every workflow job with an unconditional false condition"
+      ]
+    },
+    {
+      "path": ".github/workflows/cache-cleanup.yml",
+      "source_sha256": "1b2c282b8a16708e790c24378207b9150b6daf64cf278e05f53f46ace9e1ff1b",
+      "operations": [
+        "Disable every workflow job with an unconditional false condition"
+      ]
+    },
+    {
+      "path": ".github/workflows/cache-prune.yml",
+      "source_sha256": "eec6871d18b483bfcbf6e0008ca7963db00555926711b5087db98166a44017b6",
+      "operations": [
+        "Disable every workflow job with an unconditional false condition"
+      ]
+    },
+    {
+      "path": ".github/workflows/ci-metrics.yml",
+      "source_sha256": "c42179592fbecc5d945a5a98a15965c0f4e2b3429361662490f9774ff19c1f6b",
+      "operations": [
+        "Disable every workflow job with an unconditional false condition"
+      ]
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "source_sha256": "01e1089ec273f8cae1d47e6206123e9a58ff9f5215f4cd16f3529e6fb31281a3",
+      "operations": [
+        "Disable every workflow job with an unconditional false condition"
+      ]
+    },
+    {
+      "path": ".github/workflows/dependabot-notices.yml",
+      "source_sha256": "7a76f6586a6b30fca1517d1f82192d76bce06af4d6c63d67231ef3a99aedec65",
+      "operations": [
+        "Disable every workflow job with an unconditional false condition"
+      ]
+    },
+    {
+      "path": ".github/workflows/deps-update.yml",
+      "source_sha256": "35b2ab64de78f093441bf3c85fa856f349d2dfabea7781c77a4cefb11152b625",
+      "operations": [
+        "Disable every workflow job with an unconditional false condition"
+      ]
+    },
+    {
+      "path": ".github/workflows/fuzz.yml",
+      "source_sha256": "9b52ef394005b9e9acd41b3d85722b7054f2c2c2718d39f920f32df2ee763dd2",
+      "operations": [
+        "Disable every workflow job with an unconditional false condition"
+      ]
+    },
+    {
+      "path": ".github/workflows/hud-simulator.yml",
+      "source_sha256": "4ab9977c9c1a5cff6433f6208a4d033deaa1fa6ed8cea8d1cdf5651b5ba8328a",
+      "operations": [
+        "Disable every workflow job with an unconditional false condition"
+      ]
+    },
+    {
+      "path": ".github/workflows/issue-labels.yml",
+      "source_sha256": "aeaa15790449187bcbc080b74a194f58d78c6b1ff6500967efbb8e02f39493f7",
+      "operations": [
+        "Disable every workflow job with an unconditional false condition"
+      ]
+    },
+    {
+      "path": ".github/workflows/nightly.yml",
+      "source_sha256": "c06fd8d6b60934fef38683683a281ad948846da44b871b891ce357c88ab74fad",
+      "operations": [
+        "Disable every workflow job with an unconditional false condition"
+      ]
+    },
+    {
+      "path": ".github/workflows/pages.yml",
+      "source_sha256": "910738a99f6b875ca725954460baf0ac7c5345dbd79155d0aaccdfb0d103efb7",
+      "operations": [
+        "Disable every workflow job with an unconditional false condition"
+      ]
+    },
+    {
+      "path": ".github/workflows/rc.yml",
+      "source_sha256": "3c33de9a0aecdd24c6c19c1fdf2f4dd26435f7834d9d0aa0be1bf41c986a31cf",
+      "operations": [
+        "Disable every workflow job with an unconditional false condition"
+      ]
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "source_sha256": "b6dba04b3506ae4f61e46984c24d4e078496c981311044f1d9034085c93f8786",
+      "operations": [
+        "Disable every workflow job with an unconditional false condition"
+      ]
+    },
+    {
+      "path": ".github/workflows/simulators.yml",
+      "source_sha256": "45c112ef21dfe96633725d3c0c91e179ffb4336e12356cfe5bef24e37faba901",
+      "operations": [
+        "Disable every workflow job with an unconditional false condition"
+      ]
+    },
+    {
+      "path": ".github/workflows/site-video.yml",
+      "source_sha256": "0884ef4d514342fa665fb0f665e41b33900de423f307266ff52e670c460ce903",
+      "operations": [
+        "Disable every workflow job with an unconditional false condition"
+      ]
+    },
+    {
+      "path": "docs/design-briefs/notify-stream.md",
+      "source_sha256": "9e1b58c50b64b2d980d139a7886e814bbd1a34def36e3a508c5e2e9e716970b0",
+      "operations": [
+        "Replace documentation host paths/LAN addresses with examples; historical measurements are not revalidated"
+      ]
+    },
+    {
+      "path": "docs/design-briefs/verdict-data-captured-inputs-audit.json",
+      "source_sha256": "80aafac4e5906970f7bca3e725d84cb678daa24f16610701f8778c84017238bd",
+      "operations": [
+        "Replace documentation host paths/LAN addresses with examples; historical measurements are not revalidated"
+      ]
+    },
+    {
+      "path": "docs/design-briefs/verdict-person-captured-inputs-audit.json",
+      "source_sha256": "5eef41dd5bb955b90e9f9108be2c1c36d52f2fb01bb9a20e783c92a27965244b",
+      "operations": [
+        "Replace documentation host paths/LAN addresses with examples; historical measurements are not revalidated"
+      ]
+    },
+    {
+      "path": "docs/design-briefs/verdict-person-final-boundary-audit.json",
+      "source_sha256": "04d0cc8628a452baa6cae85aaa4f4c688050c4041185ce35ff44ef9878bc0bfe",
+      "operations": [
+        "Replace documentation host paths/LAN addresses with examples; historical measurements are not revalidated"
+      ]
+    },
+    {
+      "path": "docs/distribution.md",
+      "source_sha256": "1ac83fbe726ac0550ffaaf0730130dc97133362f797d9a6841351a5cfee6b34b",
+      "operations": [
+        "Replace documentation host paths/LAN addresses with examples; historical measurements are not revalidated"
+      ]
+    },
+    {
+      "path": "docs/measurements/j3g-interrupted/pipe_abr_brief_dropout.log",
+      "source_sha256": "673ad474088f30f659ccd26c9a2dec8b6f48bc60250111962b0bf87f56a48041",
+      "operations": [
+        "Replace documentation host paths/LAN addresses with examples; historical measurements are not revalidated"
+      ]
+    },
+    {
+      "path": "docs/measurements/j3g-interrupted/pipe_abr_oscillating_link.log",
+      "source_sha256": "dc448fc99bacabf90b81f7f5b52bd1695e9d2d5ee3422528e290348e5f2f53b2",
+      "operations": [
+        "Replace documentation host paths/LAN addresses with examples; historical measurements are not revalidated"
+      ]
+    },
+    {
+      "path": "docs/measurements/j3g-interrupted/pipe_abr_pin_2000.log",
+      "source_sha256": "8e4892227eb4889e6ebd3ff97005fda3a389ad79ea7aebf9884d11a0912fe455",
+      "operations": [
+        "Replace documentation host paths/LAN addresses with examples; historical measurements are not revalidated"
+      ]
+    },
+    {
+      "path": "docs/measurements/j3g-interrupted/pipe_abr_pin_320.log",
+      "source_sha256": "69b2361a06248cb63cf085ec0281880d2b643e358e2e18dcce193dffe1c71de4",
+      "operations": [
+        "Replace documentation host paths/LAN addresses with examples; historical measurements are not revalidated"
+      ]
+    },
+    {
+      "path": "docs/measurements/j3g-interrupted/pipe_abr_pin_720.log",
+      "source_sha256": "a521d78097c4dd0d5794a7ad140ff5bed57b841e2e6ce9f60c6d75f9dff90b53",
+      "operations": [
+        "Replace documentation host paths/LAN addresses with examples; historical measurements are not revalidated"
+      ]
+    },
+    {
+      "path": "docs/measurements/j3g-interrupted/pipe_abr_slow_start_then_fast.log",
+      "source_sha256": "cc56aaf378ba1ae4cea8b8877009dd08335560693ced0f5023beaf753042d9a2",
+      "operations": [
+        "Replace documentation host paths/LAN addresses with examples; historical measurements are not revalidated"
+      ]
+    },
+    {
+      "path": "docs/measurements/j3g-interrupted/pipe_abr_steady_modest_link.log",
+      "source_sha256": "6a0ccb3b0280196c5ffcae14d60c7d216cdc3b32e2ac854831e5b53d44f96f6c",
+      "operations": [
+        "Replace documentation host paths/LAN addresses with examples; historical measurements are not revalidated"
+      ]
+    },
+    {
+      "path": "docs/measurements/m2-verbose-rerun.txt",
+      "source_sha256": "a28aafa5c6a090007cba38827b69eb891c3386ca0493e97b82d2aa6a6b1bad4f",
+      "operations": [
+        "Replace documentation host paths/LAN addresses with examples; historical measurements are not revalidated"
+      ]
+    },
+    {
+      "path": "docs/measurements/offline-nowan-green-v4-2026-09-05.log",
+      "source_sha256": "9cbc2411dd813cd0da8de7fc236d62ddeabe173d86dbe31c97783914ffac4d01",
+      "operations": [
+        "Replace documentation host paths/LAN addresses with examples; historical measurements are not revalidated"
+      ]
+    },
+    {
+      "path": "docs/measurements/offline-nowan-green-v6-2026-09-05.log",
+      "source_sha256": "79310efda9b7cb1de1e20a15d0778f9763d5bc7d2f925b5dc42bb870537af71e",
+      "operations": [
+        "Replace documentation host paths/LAN addresses with examples; historical measurements are not revalidated"
+      ]
+    },
+    {
+      "path": "docs/measurements/offline-nowan-red-2026-09-05.log",
+      "source_sha256": "68c8585d1624405a6b7349f999873fc51902a419585dcee40f855a987ed02dd4",
+      "operations": [
+        "Replace documentation host paths/LAN addresses with examples; historical measurements are not revalidated"
+      ]
+    },
+    {
+      "path": "docs/measurements/offline-picker-sim-green-2026-09-06.log",
+      "source_sha256": "75a4527781563ee4cda4186eb74ca3a76c67c344ae25166050099e55866c0f73",
+      "operations": [
+        "Replace documentation host paths/LAN addresses with examples; historical measurements are not revalidated"
+      ]
+    },
+    {
+      "path": "docs/measurements/offline-picker-sim-kid-2026-09-06.log",
+      "source_sha256": "0213396fa07b573373da79e518d687259bd0e79788b46bdacc839fb6014e99f8",
+      "operations": [
+        "Replace documentation host paths/LAN addresses with examples; historical measurements are not revalidated"
+      ]
+    },
+    {
+      "path": "docs/measurements/offline-picker-sim-nocache-2026-09-06.log",
+      "source_sha256": "1c4bb863cb661f7d74f9d8c81da930ca17ab0622dc9bfe7874b594cdba73c8e8",
+      "operations": [
+        "Replace documentation host paths/LAN addresses with examples; historical measurements are not revalidated"
+      ]
+    },
+    {
+      "path": "docs/measurements/p3b-spec-review.md",
+      "source_sha256": "61f0afba2042053516380afee36d5f216a2250d890c69bb9013dd2206da7f40d",
+      "operations": [
+        "Replace documentation host paths/LAN addresses with examples; historical measurements are not revalidated"
+      ]
+    },
+    {
+      "path": "docs/module-layers.md",
+      "source_sha256": "9e753db6813261de3af9dc7a46d74a0600c93e133a76bde33914467f8a797241",
+      "operations": [
+        "Replace documentation host paths/LAN addresses with examples; historical measurements are not revalidated"
+      ]
+    },
+    {
+      "path": "docs/release-audits/v0.10.0.md",
+      "source_sha256": "01f63b7610079f617f60db6d8aa2615bd48486507429276c9e9041854f8a21fc",
+      "operations": [
+        "Remove upstream telemetry endpoint literals"
+      ]
+    },
+    {
+      "path": "docs/release-audits/v0.2.1.md",
+      "source_sha256": "123f0b3639e5e1ca717ba3f48b644f6633e979246eb751a387b1fd4bf43f2d9c",
+      "operations": [
+        "Replace documentation host paths/LAN addresses with examples; historical measurements are not revalidated"
+      ]
+    },
+    {
+      "path": "docs/release-audits/v0.6.0.md",
+      "source_sha256": "bd4a8154965c017f4e93b7c6bc668aa4f70824634aec4d5e8634445fe5f92f1d",
+      "operations": [
+        "Remove upstream telemetry endpoint literals"
+      ]
+    },
+    {
+      "path": "docs/release-audits/v0.7.0.md",
+      "source_sha256": "a3e9d8ca0ea6f7bad335bc0bd2102efca382b258d31a9584cc7bae91261d3a9b",
+      "operations": [
+        "Remove upstream telemetry endpoint literals"
+      ]
+    },
+    {
+      "path": "docs/release-audits/v0.8.0.md",
+      "source_sha256": "473fbfeb795607388ccde6ee775fa608b39f08d30c5de2457f9bfd101ee2bc15",
+      "operations": [
+        "Remove upstream telemetry endpoint literals"
+      ]
+    },
+    {
+      "path": "docs/release-audits/v0.9.0.md",
+      "source_sha256": "8daa2ea2a5588c867648d45bcc27d6c7f835e9a76c1f7db1ea23b99d19a8c625",
+      "operations": [
+        "Remove upstream telemetry endpoint literals"
+      ]
+    },
+    {
+      "path": "docs/shared-servers.md",
+      "source_sha256": "c73fa377c5beb3d9fa2f80701c1bef11e806e98db42870b4b0ecf93c77c7d0c0",
+      "operations": [
+        "Replace documentation host paths/LAN addresses with examples; historical measurements are not revalidated"
+      ]
+    },
+    {
+      "path": "docs/webos10-lab-report.md",
+      "source_sha256": "f7ed6c53814a0d5a3bb0098c2d6edf7ba61488ea86fd71e21f49ecfcd833a6e3",
+      "operations": [
+        "Replace documentation host paths/LAN addresses with examples; historical measurements are not revalidated"
+      ]
+    },
+    {
+      "path": "site/CNAME",
+      "operations": [
+        "Replace upstream custom domain with a reserved invalid staging domain"
+      ]
+    }
+  ],
+  "changed_source_paths": [
+    ".agents/skills/fleet-plan/SKILL.md",
+    ".agents/skills/setup-environment/SKILL.md",
+    ".github/workflows/build-bench.yml",
+    ".github/workflows/build-package.yml",
+    ".github/workflows/cache-cleanup.yml",
+    ".github/workflows/cache-prune.yml",
+    ".github/workflows/ci-metrics.yml",
+    ".github/workflows/ci.yml",
+    ".github/workflows/dependabot-notices.yml",
+    ".github/workflows/deps-update.yml",
+    ".github/workflows/fuzz.yml",
+    ".github/workflows/hud-simulator.yml",
+    ".github/workflows/issue-labels.yml",
+    ".github/workflows/nightly.yml",
+    ".github/workflows/pages.yml",
+    ".github/workflows/rc.yml",
+    ".github/workflows/release.yml",
+    ".github/workflows/simulators.yml",
+    ".github/workflows/site-video.yml",
+    "CONTRIBUTING.md",
+    "PRIVACY.md",
+    "README.md",
+    "SECURITY.md",
+    "docs/design-briefs/notify-stream.md",
+    "docs/design-briefs/verdict-data-captured-inputs-audit.json",
+    "docs/design-briefs/verdict-person-captured-inputs-audit.json",
+    "docs/design-briefs/verdict-person-final-boundary-audit.json",
+    "docs/distribution.md",
+    "docs/measurements/j3g-interrupted/pipe_abr_brief_dropout.log",
+    "docs/measurements/j3g-interrupted/pipe_abr_oscillating_link.log",
+    "docs/measurements/j3g-interrupted/pipe_abr_pin_2000.log",
+    "docs/measurements/j3g-interrupted/pipe_abr_pin_320.log",
+    "docs/measurements/j3g-interrupted/pipe_abr_pin_720.log",
+    "docs/measurements/j3g-interrupted/pipe_abr_slow_start_then_fast.log",
+    "docs/measurements/j3g-interrupted/pipe_abr_steady_modest_link.log",
+    "docs/measurements/m2-verbose-rerun.txt",
+    "docs/measurements/offline-nowan-green-v4-2026-09-05.log",
+    "docs/measurements/offline-nowan-green-v6-2026-09-05.log",
+    "docs/measurements/offline-nowan-red-2026-09-05.log",
+    "docs/measurements/offline-picker-sim-green-2026-09-06.log",
+    "docs/measurements/offline-picker-sim-kid-2026-09-06.log",
+    "docs/measurements/offline-picker-sim-nocache-2026-09-06.log",
+    "docs/measurements/p3b-spec-review.md",
+    "docs/module-layers.md",
+    "docs/release-audits/v0.10.0.md",
+    "docs/release-audits/v0.2.1.md",
+    "docs/release-audits/v0.6.0.md",
+    "docs/release-audits/v0.7.0.md",
+    "docs/release-audits/v0.8.0.md",
+    "docs/release-audits/v0.9.0.md",
+    "docs/shared-servers.md",
+    "docs/webos10-lab-report.md",
+    "site/CNAME"
+  ],
+  "validation": {
+    "credential_pattern_scan": "PASS",
+    "workflow_yaml_parse": "PASS",
+    "all_workflow_jobs_disabled": true,
+    "private_history_copied": false,
+    "private_installers_copied": false,
+    "runtime_build": "NOT_RUN",
+    "historical_blob_scan": "NOT_PERFORMED; private history omitted"
+  }
+}

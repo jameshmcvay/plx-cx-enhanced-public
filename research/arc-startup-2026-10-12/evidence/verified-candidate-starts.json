@@ -1,0 +1,72 @@
+[
+  {
+    "case": "synthetic-jail-postconnect-v1/ac3-1",
+    "protection": 0,
+    "first_outbytes": 1306624,
+    "last_outbytes": 2558976,
+    "verified_mapping": true
+  },
+  {
+    "case": "synthetic-jail-postconnect-v1/ac3-2",
+    "protection": 0,
+    "first_outbytes": 1222656,
+    "last_outbytes": 2461696,
+    "verified_mapping": true
+  },
+  {
+    "case": "synthetic-jail-postconnect-v1/eac3-1",
+    "protection": 0,
+    "first_outbytes": 5210112,
+    "last_outbytes": 10162176,
+    "verified_mapping": true
+  },
+  {
+    "case": "synthetic-jail-postconnect-v1/eac3-2",
+    "protection": 0,
+    "first_outbytes": 4791296,
+    "last_outbytes": 11753472,
+    "verified_mapping": true
+  },
+  {
+    "case": "synthetic-jail-postconnect-v2/ac3-1",
+    "protection": 0,
+    "first_outbytes": 1185792,
+    "last_outbytes": 2386944,
+    "verified_mapping": true
+  },
+  {
+    "case": "synthetic-jail-postconnect-v2/eac3-1",
+    "protection": 0,
+    "first_outbytes": 4911104,
+    "last_outbytes": 9833472,
+    "verified_mapping": true
+  },
+  {
+    "case": "synthetic-jail-registry-postconnect-v1/ac3-1",
+    "protection": 0,
+    "first_outbytes": 1270784,
+    "last_outbytes": 2692096,
+    "verified_mapping": true
+  },
+  {
+    "case": "synthetic-jail-registry-postconnect-v1/dts-1",
+    "protection": 0,
+    "first_outbytes": 1258496,
+    "last_outbytes": 2716672,
+    "verified_mapping": true
+  },
+  {
+    "case": "synthetic-jail-registry-postconnect-v1/dts-2",
+    "protection": 0,
+    "first_outbytes": 1257472,
+    "last_outbytes": 2731008,
+    "verified_mapping": true
+  },
+  {
+    "case": "synthetic-jail-registry-postconnect-v1/eac3-1",
+    "protection": 0,
+    "first_outbytes": 5112832,
+    "last_outbytes": 10895360,
+    "verified_mapping": true
+  }
+]

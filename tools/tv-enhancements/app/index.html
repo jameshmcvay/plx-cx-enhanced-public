@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1920">
+<title>TV Enhancements</title><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="app.css"></head>
+<body><main aria-labelledby="title">
+<p class="eyebrow">TV ENHANCEMENTS <span id="preview" hidden>PREVIEW</span></p>
+<h1 id="title">Connecting</h1><p id="message" role="status">Please wait.</p>
+<section id="preferences" hidden aria-label="Preferences">
+<button id="automatic" role="switch" aria-checked="false">Apply after a full restart <span class="value">Off</span></button>
+<div id="choices"></div>
+</section>
+<ol id="steps" hidden aria-label="Progress"></ol>
+<div id="countdown" hidden><progress id="progress" max="20" value="20"></progress></div>
+<div class="actions">
+<button id="skip" hidden>Skip this boot</button><button id="apply" hidden>Apply now</button>
+<button id="start" hidden>Apply selected</button><button id="settings" hidden>Preferences</button>
+<button id="recover" hidden>I restarted the TV</button><button id="close">Close</button>
+</div>
+</main><script src="model.js"></script><script src="app.js"></script></body></html>

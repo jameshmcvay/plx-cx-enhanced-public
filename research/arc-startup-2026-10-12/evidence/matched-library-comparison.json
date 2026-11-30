@@ -1,0 +1,254 @@
+{
+  "synthetic-jail-postconnect-v1": {
+    "ac3-1": {
+      "samples": [
+        {
+          "sample": "003-inputctrl.log",
+          "protection": 0,
+          "inbytes": 1306624,
+          "outbytes": 1306624
+        },
+        {
+          "sample": "004-inputctrl.log",
+          "protection": 0,
+          "inbytes": 2016256,
+          "outbytes": 2016256
+        },
+        {
+          "sample": "005-inputctrl.log",
+          "protection": 0,
+          "inbytes": 2558976,
+          "outbytes": 2558976
+        }
+      ],
+      "mapping_verified": true
+    },
+    "ac3-2": {
+      "samples": [
+        {
+          "sample": "003-inputctrl.log",
+          "protection": 0,
+          "inbytes": 1222656,
+          "outbytes": 1222656
+        },
+        {
+          "sample": "004-inputctrl.log",
+          "protection": 0,
+          "inbytes": 1889280,
+          "outbytes": 1889280
+        },
+        {
+          "sample": "005-inputctrl.log",
+          "protection": 0,
+          "inbytes": 2461696,
+          "outbytes": 2461696
+        }
+      ],
+      "mapping_verified": true
+    },
+    "eac3-1": {
+      "samples": [
+        {
+          "sample": "003-inputctrl.log",
+          "protection": 0,
+          "inbytes": 5210112,
+          "outbytes": 5210112
+        },
+        {
+          "sample": "004-inputctrl.log",
+          "protection": 0,
+          "inbytes": 8014848,
+          "outbytes": 8014848
+        },
+        {
+          "sample": "005-inputctrl.log",
+          "protection": 0,
+          "inbytes": 10162176,
+          "outbytes": 10162176
+        }
+      ],
+      "mapping_verified": true
+    },
+    "eac3-2": {
+      "samples": [
+        {
+          "sample": "003-inputctrl.log",
+          "protection": 0,
+          "inbytes": 4791296,
+          "outbytes": 4791296
+        },
+        {
+          "sample": "004-inputctrl.log",
+          "protection": 0,
+          "inbytes": 7491584,
+          "outbytes": 7491584
+        },
+        {
+          "sample": "005-inputctrl.log",
+          "protection": 0,
+          "inbytes": 9628672,
+          "outbytes": 9628672
+        },
+        {
+          "sample": "006-inputctrl.log",
+          "protection": 0,
+          "inbytes": 11753472,
+          "outbytes": 11753472
+        }
+      ],
+      "mapping_verified": true
+    }
+  },
+  "synthetic-jail-layer6c-v1": {
+    "ac3-1": {
+      "samples": [
+        {
+          "sample": "003-inputctrl.log",
+          "protection": 0,
+          "inbytes": 1248256,
+          "outbytes": 1248256
+        },
+        {
+          "sample": "004-inputctrl.log",
+          "protection": 0,
+          "inbytes": 1946624,
+          "outbytes": 1946624
+        },
+        {
+          "sample": "005-inputctrl.log",
+          "protection": 0,
+          "inbytes": 2483200,
+          "outbytes": 2483200
+        }
+      ],
+      "mapping_verified": true
+    },
+    "ac3-2": {
+      "samples": [
+        {
+          "sample": "003-inputctrl.log",
+          "protection": 1,
+          "inbytes": 0,
+          "outbytes": 0
+        },
+        {
+          "sample": "004-inputctrl.log",
+          "protection": 1,
+          "inbytes": 0,
+          "outbytes": 0
+        },
+        {
+          "sample": "005-inputctrl.log",
+          "protection": 1,
+          "inbytes": 0,
+          "outbytes": 0
+        },
+        {
+          "sample": "006-inputctrl.log",
+          "protection": 1,
+          "inbytes": 0,
+          "outbytes": 0
+        }
+      ],
+      "mapping_verified": true
+    },
+    "eac3-1": {
+      "samples": [
+        {
+          "sample": "003-inputctrl.log",
+          "protection": 0,
+          "inbytes": 4846592,
+          "outbytes": 4846592
+        },
+        {
+          "sample": "004-inputctrl.log",
+          "protection": 0,
+          "inbytes": 7552000,
+          "outbytes": 7552000
+        },
+        {
+          "sample": "005-inputctrl.log",
+          "protection": 0,
+          "inbytes": 9697280,
+          "outbytes": 9697280
+        }
+      ],
+      "mapping_verified": true
+    },
+    "eac3-2": {
+      "samples": [
+        {
+          "sample": "003-inputctrl.log",
+          "protection": 1,
+          "inbytes": 0,
+          "outbytes": 0
+        },
+        {
+          "sample": "004-inputctrl.log",
+          "protection": 1,
+          "inbytes": 0,
+          "outbytes": 0
+        },
+        {
+          "sample": "005-inputctrl.log",
+          "protection": 1,
+          "inbytes": 0,
+          "outbytes": 0
+        }
+      ],
+      "mapping_verified": true
+    }
+  },
+  "synthetic-jail-postconnect-v2": {
+    "ac3-1": {
+      "samples": [
+        {
+          "sample": "003-inputctrl.log",
+          "protection": 0,
+          "inbytes": 1185792,
+          "outbytes": 1185792
+        },
+        {
+          "sample": "004-inputctrl.log",
+          "protection": 0,
+          "inbytes": 1861632,
+          "outbytes": 1861632
+        },
+        {
+          "sample": "005-inputctrl.log",
+          "protection": 0,
+          "inbytes": 2386944,
+          "outbytes": 2386944
+        }
+      ],
+      "mapping_verified": true
+    },
+    "dts-1": {
+      "samples": [],
+      "mapping_verified": false
+    },
+    "eac3-1": {
+      "samples": [
+        {
+          "sample": "003-inputctrl.log",
+          "protection": 0,
+          "inbytes": 4911104,
+          "outbytes": 4911104
+        },
+        {
+          "sample": "004-inputctrl.log",
+          "protection": 0,
+          "inbytes": 7740416,
+          "outbytes": 7740416
+        },
+        {
+          "sample": "005-inputctrl.log",
+          "protection": 0,
+          "inbytes": 9833472,
+          "outbytes": 9833472
+        }
+      ],
+      "mapping_verified": true
+    }
+  }
+}

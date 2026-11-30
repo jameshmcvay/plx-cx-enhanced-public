@@ -1,0 +1,27 @@
+/* Standalone web-app composition using the same theme roles as the preview. */
+body {display:flex;align-items:center;justify-content:center;width:1920px;height:1080px;min-height:0;padding:64px}
+main {width:920px;max-height:950px;padding:48px;overflow:auto}
+#preferences {margin:20px 0 30px}
+#preferences button {display:flex;align-items:center;justify-content:space-between;width:100%;border-radius:12px;text-align:left;margin-bottom:10px}
+.value {flex:none;margin-left:24px;font-size:var(--caption)}
+#preferences #automatic {margin-bottom:24px}
+#title {font-variant-numeric:tabular-nums}
+#steps {list-style:none;padding:8px 0 18px;margin:0 0 20px}
+#steps li {display:flex;align-items:center;min-height:72px;font-size:var(--body);border-bottom:1px solid var(--hairline)}
+#steps li:before {content:none}
+.mark {display:inline-block;width:48px;color:var(--text-secondary);font-size:var(--headline)}
+.step-label {flex:1}
+.step-status {flex:none;margin-left:24px;color:var(--text-secondary);font-size:var(--caption)}
+.mark.running {animation:pulse 1s ease-in-out infinite}
+@keyframes pulse {50% {opacity:.3}}
+/* Margins also work on the CX runtime, which predates flex gap support. */
+.actions {display:flex;flex-wrap:wrap;gap:0}
+.actions button {margin:0 12px 12px 0}
+/* The rounded fill is the focus cue; old webOS paints CSS outlines square. */
+button {appearance:none;-webkit-appearance:none}
+button:focus {outline:none;box-shadow:none;border-color:var(--accent)}
+button:focus-visible {outline:none}
+#preview {margin-left:10px}
+progress {appearance:none;-webkit-appearance:none;border:0;background:var(--hairline)}
+progress::-webkit-progress-bar {background:var(--hairline)}
+progress::-webkit-progress-value {background:var(--accent)}

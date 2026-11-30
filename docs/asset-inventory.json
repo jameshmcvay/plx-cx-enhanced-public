@@ -1,0 +1,1350 @@
+{
+  "schema": 1,
+  "reviewed_revision": "0bad6593db5c4da41131edc051105a27e2f23b6f",
+  "scope": "All tracked images, video, fonts, binary metadata/media fixtures and HUD archives with listed extensions; excludes source-embedded artwork and future files. Documentation evidence is not independent legal clearance.",
+  "extensions": [
+    ".bin",
+    ".dts",
+    ".jpeg",
+    ".jpg",
+    ".mkv",
+    ".mp4",
+    ".otf",
+    ".plxhud",
+    ".png",
+    ".svg",
+    ".ttf",
+    ".webm",
+    ".webp",
+    ".woff2"
+  ],
+  "groups": {
+    "ui_icons": {
+      "status": "documented",
+      "evidence": "THIRD-PARTY-NOTICES.md",
+      "basis": "Original project icons plus individually credited Apache/MIT inputs; preserve notices."
+    },
+    "dolby_mark": {
+      "status": "documented-mark",
+      "evidence": "THIRD-PARTY-NOTICES.md",
+      "basis": "Commons PD-textlogo record; trademark use is separate from copyright provenance."
+    },
+    "fork_identity": {
+      "status": "owner-retained",
+      "evidence": "docs/branding/README.md",
+      "basis": "Owner explicitly retained the approved blue-chevron app icon and PLX/blue-X splash for public use on 30 November 2026. Design disposition only; no third-party permission determination."
+    },
+    "site_identity": {
+      "status": "documented",
+      "evidence": "docs/branding/README.md",
+      "basis": "Square website derivatives of the approved hand-drawn PLX/blue-X startup wordmark; app chevron unchanged and separately under review."
+    },
+    "app_fonts": {
+      "status": "documented",
+      "evidence": "THIRD-PARTY-NOTICES.md",
+      "basis": "Inter/Noto source, modifications and OFL notices recorded; retain OFL.txt."
+    },
+    "synthetic_fonts": {
+      "status": "documented",
+      "evidence": "tests/fixtures/make_ass_faces.py",
+      "basis": "Generated solid-square glyphs; generator states repository licence applies."
+    },
+    "hud_examples": {
+      "status": "documented",
+      "evidence": "site/hud/examples/reference/manifest.json",
+      "basis": "Package manifests declare CC0-1.0, except classic GPL-3.0-or-later; keep each package manifest."
+    },
+    "hud_invalid": {
+      "status": "documented",
+      "evidence": "LICENSE",
+      "basis": "Project-generated negative test SVG; not a valid user package."
+    },
+    "demo_stills": {
+      "status": "documented",
+      "evidence": "docs/screenshots/CREDITS.md",
+      "basis": "Demo source attribution and pinned rendering manifest; historical upstream UI captures."
+    },
+    "site_media": {
+      "status": "documented-reference",
+      "evidence": "site/media/stills.manifest.json",
+      "basis": "Historical demo-derived promotional output, also covered by feel.manifest.json / render-site-glows.py; not current fork identity."
+    },
+    "measurement": {
+      "status": "documented",
+      "evidence": "docs/measurements/uri-acb-dass-2026-11-02.md",
+      "basis": "Synthetic fixture and mock UI capture; artifact hashes recorded."
+    },
+    "toolbox": {
+      "status": "documented",
+      "evidence": "tools/tv-enhancements/app/icon.svg",
+      "basis": "Fork toolkit geometric toolbox drawing and raster derivative under project source licence."
+    },
+    "dovi_mit": {
+      "status": "documented",
+      "evidence": "tests/fixtures/README.md",
+      "basis": "Unmodified dovi_tool test assets at recorded MIT-source revision; provenance retained."
+    },
+    "synthetic_media": {
+      "status": "documented",
+      "evidence": "tests/fixtures/README.md",
+      "basis": "Synthetic tone/captions/font fixture; per-file source recipe indexed in asset-review.md."
+    }
+  },
+  "assets": [
+    {
+      "path": "assets/icons/agreement.svg",
+      "bytes": 460,
+      "sha256": "1ce3f6af078dd7962d8c2b5b4db2dc7d3c85c5c83c07c5634e03f5da98558252",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/alert.svg",
+      "bytes": 264,
+      "sha256": "38ff74eb5e4c4dcddd54e6e8c14b8d194aa21aab1b30b52f98ab93289adf8702",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/audio.svg",
+      "bytes": 309,
+      "sha256": "997b70c6083db9531ea18e7455d89960ef82167d69a5326f22eb3e3c223537ca",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/backspace.svg",
+      "bytes": 439,
+      "sha256": "fc84d0f4b07b592754536df770cc43f6a36d3a85cb40c5c8a67afb0bf4fb4bbd",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/bookmark-fill.svg",
+      "bytes": 364,
+      "sha256": "ea58a135ffff8dbcfe3ec757922d090695d104ad300a443101423b324a046a31",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/bookmark.svg",
+      "bytes": 525,
+      "sha256": "88f07e33a93c78d4289b0aaae512bb172a5e60e92e858b25f4c8e0e68c7124c0",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/cc.svg",
+      "bytes": 324,
+      "sha256": "71764979fd010896b20f917500281e036d1218bc570a5646b73f9bc43afa9c65",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/check-circle-fill.svg",
+      "bytes": 202,
+      "sha256": "66cd6190ad778efba0a1505ba5383c8b9e4ad5e5c59ca15a75f1cedce9cf7975",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/check.svg",
+      "bytes": 329,
+      "sha256": "99272c2cbb0f3a9e6217ac00b8def8c3a1ed80ba30e2c02cd16fd39ca03e839c",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/chevron-down.svg",
+      "bytes": 149,
+      "sha256": "5c60f6ad354c0cd02d6d060f80643096a7e9b31ac2633bce4af069fbd0872b75",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/chevron-left.svg",
+      "bytes": 151,
+      "sha256": "6014236152e7c6447938144755c0366ef1637b64dadf21e6e480a83f0a1a02bc",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/chevron-up.svg",
+      "bytes": 150,
+      "sha256": "ef2f3350fe9067bbfda7619bdb7462c7a8cef9451ba885ca3eeb48a8c4e21409",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/chevron.svg",
+      "bytes": 149,
+      "sha256": "dd0090b0dbecb5dc51d06095c8ffa3e7624257de04c0627386eb15e48a51935d",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/circle-slash.svg",
+      "bytes": 1091,
+      "sha256": "57838439cab977e27de3582ce91b7331529cdf1b24b94eee01e05cfc65e97049",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/clock-badge-alert.svg",
+      "bytes": 1823,
+      "sha256": "cb4af82a69bd475211bd17981103cac43bcdb6a37d8e83c48bea084fe367c49b",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/clock.svg",
+      "bytes": 1268,
+      "sha256": "b507d00b830354b736546f8f63484bb3602f7dec76ec54f61df98c8d72d5a075",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/close.svg",
+      "bytes": 708,
+      "sha256": "9ddbd44bcdf4723fcc7ff07bbde25eb861b5059feb83f4818559a155bc971e1c",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/cloud-badge-alert.svg",
+      "bytes": 1658,
+      "sha256": "5d5ef86699bba5bfd94906c0e0ca0b4f67d411c4fc338ca663b2acbc3ab1d3ed",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/collection.svg",
+      "bytes": 221,
+      "sha256": "232f6cca8ebcb5bd715d3ed9cc6692110a336b4fab6445606261f580a60dfef4",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/crowd.svg",
+      "bytes": 206,
+      "sha256": "a07583adf8d8252e92455a1272407d3856fccc08c114ff16bc2dd0b1ac283190",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/dolby-vision.svg",
+      "bytes": 4848,
+      "sha256": "6977cd590f07db2e79541e29f0e61eafe4e8778d9517ca7d862de662d147ec49",
+      "group": "dolby_mark"
+    },
+    {
+      "path": "assets/icons/episode.svg",
+      "bytes": 247,
+      "sha256": "fc7c5304abe5d5d20dc9c6a741d8ab85922b1108c9d1f9ce0e9601f08e564946",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/fast-forward.svg",
+      "bytes": 149,
+      "sha256": "990e902171c126ec2966f7ce86cab80fa62a6f78b4d8cef94788d373bacd9b22",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/globe-badge-minus.svg",
+      "bytes": 1918,
+      "sha256": "1f4dfdcaa671215dac63063d0b1256cb64ee8aaa1f174526a1688cafc0ca694c",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/globe-badge-question.svg",
+      "bytes": 2338,
+      "sha256": "71321be6e819ced8f0985db0d4c86052f155644c55850c1b5a47bafeaab13863",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/info.svg",
+      "bytes": 264,
+      "sha256": "2c3a66b8ad9d57204700ff4059c75b00614d437241cb38b03db1174a993ba96b",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/key-badge-alert.svg",
+      "bytes": 1857,
+      "sha256": "2145a7ff230c150189aa275ce879bb5c0f933442ea4ad5050899de535d4a226a",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/lock-badge-alert.svg",
+      "bytes": 1685,
+      "sha256": "73fc27d2d5a6dfca3f450664ef6074395a619ebc056534e78982f45968039637",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/minus-circle-fill.svg",
+      "bytes": 176,
+      "sha256": "52942f515fcce196e0fd3361849318736285d7940b9aec0d38f62d98c9468a29",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/minus.svg",
+      "bytes": 143,
+      "sha256": "5cb82de60537af12f43dd9dd246296e4c0b33e90bca3c1384b49490d462babc0",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/more.svg",
+      "bytes": 1276,
+      "sha256": "cb613751c75d2b273404d38938b07d91e075dbb2a9c521728c81de29429c3156",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/next.svg",
+      "bytes": 124,
+      "sha256": "3a935ddcc6c5294dfec211237d929c17ac73210001c573452dad520371d171f1",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/pause.svg",
+      "bytes": 154,
+      "sha256": "84edbeca15902704bc9ead8477892344ab87e1198f08285b83c32a7ee348e44f",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/people-badge-alert.svg",
+      "bytes": 2608,
+      "sha256": "d328596fd15afc184d1849b78ffe79e4b67d17dc94ea6aaa5cc8b5e89afe47de",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/person-badge-xmark.svg",
+      "bytes": 1922,
+      "sha256": "1acb613086f1617839dc8e3352a8ef3d6b957cfe11eec9f42be8c47f9524c47d",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/play-start.svg",
+      "bytes": 143,
+      "sha256": "829a7b2bb91b798b177c2e0fb8a602c96c6c15d42763528d0e3e07fc0606a59e",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/play.svg",
+      "bytes": 74,
+      "sha256": "3ffba28108063d4215ab9266c7680d1dc32d32be00660bfce1f465b4630c10ed",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/previous.svg",
+      "bytes": 121,
+      "sha256": "4c54ffbeb213d4fa57fb2b54d1150b85cb82494e52a2cd6df07d708f0ed93c00",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/restart.svg",
+      "bytes": 231,
+      "sha256": "a0ca10327eca6a8153e104e2b02bab4a8e10affeef3fa1634a055bea87d71353",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/rewind.svg",
+      "bytes": 152,
+      "sha256": "5ce28c916104db58d7d4c408d967d7f9f0ac80f45108f99ddcf65696f35e9b76",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/search.svg",
+      "bytes": 211,
+      "sha256": "d65cad6f49eb81d1c8b252d52773d3fb5587c5c44dceec43ac1a6f38998eec27",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/server-badge-minus.svg",
+      "bytes": 1738,
+      "sha256": "001b37419fbea0914f56ed428ce6392e59497b7e61cd715ea535f7ca8c8bf82d",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/server-badge-plus.svg",
+      "bytes": 1948,
+      "sha256": "59a56acbb81e087d2facbd58ce119b6b2d0d6cbd8476ea6b98646cdb8988202e",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/server-badge-xmark.svg",
+      "bytes": 1954,
+      "sha256": "5116ebdec9687bd81d9657f8aaeb934e5fa9725f5f7e09bc057fffc399acfb96",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/server-slash.svg",
+      "bytes": 1395,
+      "sha256": "c5586a3bcce3429db93a5ca004b4ed07d0c769a9a584d918b981cb0218d7024d",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/show.svg",
+      "bytes": 217,
+      "sha256": "618f4e40b82b33bbae2493d9742cbe3614b5272902c726a80f0fc985e67522de",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/sort.svg",
+      "bytes": 212,
+      "sha256": "156a58c0981793e0d564313764a09db4a1ad0a59951fbc0ce3d4c2c0e785ce8b",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/tomato-calyx.svg",
+      "bytes": 129,
+      "sha256": "285540386253f2b2fdcb65b45484fe937fc02e3567b1ea47aeb1cd6269e760f2",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/tomato-hollow.svg",
+      "bytes": 118,
+      "sha256": "41e469d55523c793117c641eff27314ddf3f6fa4676b4bb56e8e7b8fb0a7cf49",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/tomato.svg",
+      "bytes": 85,
+      "sha256": "1f8151a257e9a10801e3b1d5db37e4cd770355f061bf517f9e7a99eacb42cbac",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/trailer.svg",
+      "bytes": 211,
+      "sha256": "3ec25f2241c8ed2fccdc767a36d75d8bb13467973f476b1f8ffd4953cfcba968",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/user.svg",
+      "bytes": 365,
+      "sha256": "16167bdfefa4c2fc27accc136fe792881fde15abf615ee9e9af8190f7b3d0556",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/icons/wifi-slash.svg",
+      "bytes": 1381,
+      "sha256": "5f354727cd1448f7809abdbf08d6a2ec415fb379e704d792702c51bc46a1df26",
+      "group": "ui_icons"
+    },
+    {
+      "path": "assets/logo-master.png",
+      "bytes": 36067,
+      "sha256": "abe5b404883264887f4d82933aa3fa88c53d08fe748037dd9bb2ad3d69a8f2d9",
+      "group": "fork_identity"
+    },
+    {
+      "path": "assets/splash-master.png",
+      "bytes": 14932,
+      "sha256": "0f4ce783274bfc6e6871065358e16fed34dd13ce425b9466b76dfc5460ac86b1",
+      "group": "fork_identity"
+    },
+    {
+      "path": "docs/branding/plx-app-icon.svg",
+      "bytes": 353,
+      "sha256": "5d21225d98f725dc94efd4c62b384c99304ab932683938754d2c60efaee063c6",
+      "group": "fork_identity"
+    },
+    {
+      "path": "docs/branding/plx-branding-preview.svg",
+      "bytes": 1285,
+      "sha256": "221a3ff4a4546202f3dff3fb3efda303470df1c47bbcb276a41a1629a7c1977d",
+      "group": "fork_identity"
+    },
+    {
+      "path": "docs/branding/plx-concept.svg",
+      "bytes": 726,
+      "sha256": "d9294016745129ab1eab19ad070732d591ae5716f07b166bea243ab00025afab",
+      "group": "fork_identity"
+    },
+    {
+      "path": "docs/branding/plx-startup-mark.svg",
+      "bytes": 465,
+      "sha256": "34e16ed98e0454b0909f9fb0dcff6ffe12f5806fb13440a456aed5fa591caaf3",
+      "group": "fork_identity"
+    },
+    {
+      "path": "docs/branding/plx-startup-screen.svg",
+      "bytes": 560,
+      "sha256": "9afea6bb6e719ad1f5db6b7f75a6b888326f625b2a3aeeb85a0a4faf1b5c4186",
+      "group": "fork_identity"
+    },
+    {
+      "path": "docs/measurements/uri-acb-dass-2026-11-02/control-frame1.png",
+      "bytes": 346705,
+      "sha256": "924444399b67b79f5757495ee758929b67965f644083a6d8361d2e5d77bf49ea",
+      "group": "measurement"
+    },
+    {
+      "path": "docs/measurements/uri-acb-dass-2026-11-02/control-frame2.png",
+      "bytes": 357099,
+      "sha256": "6baffad33dcf81fd2b7cd4acf5e35438fc94f284cb3cd8b4236e6a31a859dd73",
+      "group": "measurement"
+    },
+    {
+      "path": "docs/measurements/uri-acb-dass-2026-11-02/control-stopped.png",
+      "bytes": 196278,
+      "sha256": "2b82fa7705afc5eddd048f227424b43c5e0320176f1ec3de4d16fcbc9a203b85",
+      "group": "measurement"
+    },
+    {
+      "path": "docs/measurements/uri-acb-dass-2026-11-02/control-video.png",
+      "bytes": 341661,
+      "sha256": "2a9b95922565a071b47a20a84c616ef560efc5c7290a56f41e4416fb4bc03664",
+      "group": "measurement"
+    },
+    {
+      "path": "docs/measurements/uri-acb-dass-2026-11-02/dass-frame1.png",
+      "bytes": 339644,
+      "sha256": "e0bc5f5088994229732f59248429f7e4f824ee6ac5eb53a1f5cc857e123747ff",
+      "group": "measurement"
+    },
+    {
+      "path": "docs/measurements/uri-acb-dass-2026-11-02/dass-frame2.png",
+      "bytes": 371217,
+      "sha256": "ed6c134774bae84e474c1b3bfaa264d84ac878e1d031d76c65fed8c126eb2de9",
+      "group": "measurement"
+    },
+    {
+      "path": "docs/measurements/uri-acb-dass-2026-11-02/dass-stopped.png",
+      "bytes": 196188,
+      "sha256": "6cf3f2fb7136f06c4653102434cacca06654a1f6557af6e7ddcec37828d9eaae",
+      "group": "measurement"
+    },
+    {
+      "path": "docs/measurements/uri-acb-dass-2026-11-02/dass-video.png",
+      "bytes": 361344,
+      "sha256": "7e6974a65a0219f7cdd3eb6049ca77088d342bc82fa74e6a9502a1a98f8fc55b",
+      "group": "measurement"
+    },
+    {
+      "path": "docs/screenshots/home.jpg",
+      "bytes": 164953,
+      "sha256": "f0c2500ec77dbf78b6ef0d50b32dc2137b1100a751ad0227c763d7e9b822e41d",
+      "group": "demo_stills"
+    },
+    {
+      "path": "docs/screenshots/library.jpg",
+      "bytes": 299887,
+      "sha256": "84e5b3a201a364a45b42e76c99c941c6070fbba95be29bb62d71bf8b4836c4a9",
+      "group": "demo_stills"
+    },
+    {
+      "path": "docs/screenshots/player.jpg",
+      "bytes": 70543,
+      "sha256": "43842589339b88f85153d3c68180dfbbfbf261755d8fa49adb62c1c72a56d4bd",
+      "group": "demo_stills"
+    },
+    {
+      "path": "docs/screenshots/search.jpg",
+      "bytes": 250357,
+      "sha256": "9e033cd919e0f319b4b60c087e8ec4007e34f474ef6a18418d061a2db0f5956d",
+      "group": "demo_stills"
+    },
+    {
+      "path": "docs/screenshots/ux-account-menu.jpg",
+      "bytes": 177706,
+      "sha256": "fc7fb4fdf50e4516c1ed106aae490410ba8e6f3e5eb871cf3ecf03b135fceeaa",
+      "group": "demo_stills"
+    },
+    {
+      "path": "docs/screenshots/ux-detail.jpg",
+      "bytes": 224399,
+      "sha256": "6c0991ae86809360f1c824f718d63dd39359b18278030c6c8672471fe19cca10",
+      "group": "demo_stills"
+    },
+    {
+      "path": "docs/screenshots/ux-failure.jpg",
+      "bytes": 66540,
+      "sha256": "532fe8b6b2ea89ceeb11f4f5ee53bedc2bc5436f3765e7548596c3e2a802b949",
+      "group": "demo_stills"
+    },
+    {
+      "path": "docs/screenshots/ux-home-hero.jpg",
+      "bytes": 207763,
+      "sha256": "f8161e53f6f8961fdf0625ad4a6ae03d8f11132c3da7ef76494e7c8680dfc6fc",
+      "group": "demo_stills"
+    },
+    {
+      "path": "docs/screenshots/ux-home-shelves.jpg",
+      "bytes": 208804,
+      "sha256": "5b5b12f474a4a2d45b42c5e8340416ff2c166e793f6d4dd8136b0a9656b3126e",
+      "group": "demo_stills"
+    },
+    {
+      "path": "docs/screenshots/ux-item-menu.jpg",
+      "bytes": 182252,
+      "sha256": "d8e90ab4586091e1dc067881cdb9773fdf33d97bec03ba0a9e6eaecf247d6168",
+      "group": "demo_stills"
+    },
+    {
+      "path": "docs/screenshots/ux-library-grid.jpg",
+      "bytes": 396209,
+      "sha256": "5c0dc9be3552f79a67675d96ecdf9f5a9a4758e3fe28e20b19abd1d5018cd4b0",
+      "group": "demo_stills"
+    },
+    {
+      "path": "docs/screenshots/ux-library-sort.jpg",
+      "bytes": 323060,
+      "sha256": "402b908bc48385861c9879c00a00051d36ca552f4c87f7bcced50ea29b80d85f",
+      "group": "demo_stills"
+    },
+    {
+      "path": "docs/screenshots/ux-search.jpg",
+      "bytes": 316636,
+      "sha256": "985ac38672e53828a05f22c67ee7157f97ccae4ce04774ef339a8f20e9940646",
+      "group": "demo_stills"
+    },
+    {
+      "path": "docs/screenshots/ux-signin.jpg",
+      "bytes": 86047,
+      "sha256": "1222acedc7f6ee6bb3b7192fce9e7f55921e36346ad626516f6773d580d37cb0",
+      "group": "demo_stills"
+    },
+    {
+      "path": "pkg/appfont-arabic-bold.ttf",
+      "bytes": 138700,
+      "sha256": "a2688019b048aedbc6a232d4332de5a02d938432e356ed694d62de0ae0d6fa1d",
+      "group": "app_fonts"
+    },
+    {
+      "path": "pkg/appfont-arabic.ttf",
+      "bytes": 139236,
+      "sha256": "e245bdc293b07d903603054f88746e8e51d9ff0bfd88905b0d9842198732d2b1",
+      "group": "app_fonts"
+    },
+    {
+      "path": "pkg/appfont-bold.ttf",
+      "bytes": 409012,
+      "sha256": "9a6d394cfe4d813618164f78174b3dd9654abee89442de4666b4fc936d5f92f7",
+      "group": "app_fonts"
+    },
+    {
+      "path": "pkg/appfont-cjk.ttf",
+      "bytes": 13417156,
+      "sha256": "d8090a1458f9d76d1adc892321a505af6937aa10d34c0f06254d475a44701112",
+      "group": "app_fonts"
+    },
+    {
+      "path": "pkg/appfont-emoji.ttf",
+      "bytes": 837288,
+      "sha256": "8f1d6b7a40d9eae2acee4900e5f972d46da0e053410901121dce3541b805ef5b",
+      "group": "app_fonts"
+    },
+    {
+      "path": "pkg/appfont-hebrew-bold.ttf",
+      "bytes": 16900,
+      "sha256": "dfdb3056de1f4542b888c77a1a8a750548a802e271479f56e52152423b64dde8",
+      "group": "app_fonts"
+    },
+    {
+      "path": "pkg/appfont-hebrew.ttf",
+      "bytes": 16836,
+      "sha256": "04272f5600d0ec816d31d0df73b23aa8d3501ea359ebe820da31c11ffcf00853",
+      "group": "app_fonts"
+    },
+    {
+      "path": "pkg/appfont.ttf",
+      "bytes": 407448,
+      "sha256": "4ef24f0bac98d3a6a0d83805d906aeb6d5c49c73e0ba2228d8354ad6e5cb41a4",
+      "group": "app_fonts"
+    },
+    {
+      "path": "pkg/dev/icon.png",
+      "bytes": 2937,
+      "sha256": "e4bc6d44c8770fcd5dbe6e3c9b5cd5622effd35b8709108d8ec2aa39dca34cc2",
+      "group": "fork_identity"
+    },
+    {
+      "path": "pkg/dev/largeIcon.png",
+      "bytes": 4904,
+      "sha256": "b15f20da15770dc57e7e2b7ab4ac1b81479d766df7b692fa91fede9c0e8df514",
+      "group": "fork_identity"
+    },
+    {
+      "path": "pkg/fonts/subs/NotoSansArabic-Bold.ttf",
+      "bytes": 121608,
+      "sha256": "0eb0280e944e6df6f27b46e7073c9846e39ddc190af89ba8ef6146b4e4a22190",
+      "group": "app_fonts"
+    },
+    {
+      "path": "pkg/fonts/subs/NotoSansArmenian-Bold.ttf",
+      "bytes": 17144,
+      "sha256": "fafdd045563b3105292741c9b51cca893577b3e975bae2117b2a8218b64fa2e5",
+      "group": "app_fonts"
+    },
+    {
+      "path": "pkg/fonts/subs/NotoSansBengali-Bold.ttf",
+      "bytes": 94344,
+      "sha256": "2c86eaca3472bb0fa17ae3ab0dbb6376f0b3cd5b1d843281145847fbc322c3f9",
+      "group": "app_fonts"
+    },
+    {
+      "path": "pkg/fonts/subs/NotoSansCanadianAboriginal-Bold.ttf",
+      "bytes": 86112,
+      "sha256": "8eadc0cd11c73025063fc5e9f14bb0a2959e7faab4e0bbdf1c71803c388b49fd",
+      "group": "app_fonts"
+    },
+    {
+      "path": "pkg/fonts/subs/NotoSansDevanagari-Bold.ttf",
+      "bytes": 162884,
+      "sha256": "923d390c0224df12426c8d0c757157a040483c89bbd475e34bdeac2759eb0527",
+      "group": "app_fonts"
+    },
+    {
+      "path": "pkg/fonts/subs/NotoSansEthiopic-Bold.ttf",
+      "bytes": 281816,
+      "sha256": "0eccd1c1ec16d7522ae8e1e700ad98e3f6af2a617fb495d2bcc5082ccc8564c9",
+      "group": "app_fonts"
+    },
+    {
+      "path": "pkg/fonts/subs/NotoSansGeorgian-Bold.ttf",
+      "bytes": 30436,
+      "sha256": "03e26f11132a5a6b57f0c3deb1df2ca95ac97c9cf7f3bfcd0d13714ed24e78aa",
+      "group": "app_fonts"
+    },
+    {
+      "path": "pkg/fonts/subs/NotoSansGujarati-Bold.ttf",
+      "bytes": 124080,
+      "sha256": "0b63c45f51d46eeb9b512320b658f01e6f1e757e4f406d13f752eb16375c1af6",
+      "group": "app_fonts"
+    },
+    {
+      "path": "pkg/fonts/subs/NotoSansGurmukhi-Bold.ttf",
+      "bytes": 24236,
+      "sha256": "3d855ca02c468bd192f33af0d019e4d51169650c2b7b753c341e6a5616fdb086",
+      "group": "app_fonts"
+    },
+    {
+      "path": "pkg/fonts/subs/NotoSansHebrew-Bold.ttf",
+      "bytes": 15200,
+      "sha256": "248f5703a9e6be5908f24529732d24aa9df0828970a3e0377db490d72495b27d",
+      "group": "app_fonts"
+    },
+    {
+      "path": "pkg/fonts/subs/NotoSansKannada-Bold.ttf",
+      "bytes": 103360,
+      "sha256": "7eadbe0104fc47c8170c621dc1803bb622a361088ec2e0dfbf1543050140aec0",
+      "group": "app_fonts"
+    },
+    {
+      "path": "pkg/fonts/subs/NotoSansKhmer-Bold.ttf",
+      "bytes": 61960,
+      "sha256": "b7d10169339636a4e2f85fbea65be7814865c2d39388c58c549f9b01b767ab0e",
+      "group": "app_fonts"
+    },
+    {
+      "path": "pkg/fonts/subs/NotoSansLao-Bold.ttf",
+      "bytes": 19668,
+      "sha256": "3ed5aaed3a2669dfb0408c1269f501a3f86e1810ef8b6bd244110374d84adfa3",
+      "group": "app_fonts"
+    },
+    {
+      "path": "pkg/fonts/subs/NotoSansMalayalam-Bold.ttf",
+      "bytes": 65680,
+      "sha256": "2068467db09d797629da707236ef1dabd3b31033cd02ca41fc409bc6e6c5794d",
+      "group": "app_fonts"
+    },
+    {
+      "path": "pkg/fonts/subs/NotoSansMyanmar-Bold.ttf",
+      "bytes": 134204,
+      "sha256": "c8d8ed385ae5cf2a3f8f6a1e9430dbcc0272857151390812803a55e63a4d4f66",
+      "group": "app_fonts"
+    },
+    {
+      "path": "pkg/fonts/subs/NotoSansOriya-Bold.ttf",
+      "bytes": 106024,
+      "sha256": "71f48b1fdaf560e41688658626f40bb3d740aa16b4cb09178433d915382cc735",
+      "group": "app_fonts"
+    },
+    {
+      "path": "pkg/fonts/subs/NotoSansSinhala-Bold.ttf",
+      "bytes": 74364,
+      "sha256": "ca477271a97c02498075ee7cb89d633e0bfd51b69df18ab795f8a8ecbca2f600",
+      "group": "app_fonts"
+    },
+    {
+      "path": "pkg/fonts/subs/NotoSansTamil-Bold.ttf",
+      "bytes": 37292,
+      "sha256": "5e154499eaad68530052ab5fafaf93b94a54d6746c3c3c0a67a1795118a4c966",
+      "group": "app_fonts"
+    },
+    {
+      "path": "pkg/fonts/subs/NotoSansTelugu-Bold.ttf",
+      "bytes": 124076,
+      "sha256": "378500da564e0d43a1931ee99637f21df3d6685022fe79ad601673d4d292e420",
+      "group": "app_fonts"
+    },
+    {
+      "path": "pkg/fonts/subs/NotoSansThaana-Bold.ttf",
+      "bytes": 13176,
+      "sha256": "4f9ada06371e10530ad189f2bf41139a663cfac6e2b1a58aa4290670131b9d79",
+      "group": "app_fonts"
+    },
+    {
+      "path": "pkg/fonts/subs/NotoSansThai-Bold.ttf",
+      "bytes": 18084,
+      "sha256": "765e9eb7c7abe73336e34078624470669e853ae5041cad78f727c31637b16aa9",
+      "group": "app_fonts"
+    },
+    {
+      "path": "pkg/fonts/subs/NotoSansTibetan-Bold.ttf",
+      "bytes": 372976,
+      "sha256": "7e1f4ddd87038da3fe1571cabdcbc10a59999837ff6ff30fed813b3e5433bf58",
+      "group": "app_fonts"
+    },
+    {
+      "path": "pkg/icon.png",
+      "bytes": 3165,
+      "sha256": "3f72b8ba4afbb13a0ee4298b0fbc1d7292b59e3951020c8b9cbc72804462d5ae",
+      "group": "fork_identity"
+    },
+    {
+      "path": "pkg/icon160.png",
+      "bytes": 6872,
+      "sha256": "ee1ea0ecdba0fdcc6c40dcd7beedb06be2cab711b6bf08b805c5a74a99863268",
+      "group": "fork_identity"
+    },
+    {
+      "path": "pkg/icon320.png",
+      "bytes": 13991,
+      "sha256": "65c99bf0a9544f1b21c4aee51e121bb2bd1928980e74ffe6fdf8957a04c7a2ca",
+      "group": "fork_identity"
+    },
+    {
+      "path": "pkg/icon400.png",
+      "bytes": 18068,
+      "sha256": "f11e9981bb7ffd8a1cc82f379a66c41e8b08535c8ba5baffcca95604185373b0",
+      "group": "fork_identity"
+    },
+    {
+      "path": "pkg/largeIcon.png",
+      "bytes": 5437,
+      "sha256": "2fefaec2af13fe650b48a3ad7d2a001f5218173c7da61e3e258327c38497e1d6",
+      "group": "fork_identity"
+    },
+    {
+      "path": "pkg/nightly/icon.png",
+      "bytes": 3197,
+      "sha256": "fe27604dbc33c39cd10328a9d593765ed42d6c1b74f8c9696aefa363992d50f8",
+      "group": "fork_identity"
+    },
+    {
+      "path": "pkg/nightly/largeIcon.png",
+      "bytes": 5311,
+      "sha256": "0489fbffb391741d84adbf0789f8148a3d9eac2033a086b4503b545a7d806ec1",
+      "group": "fork_identity"
+    },
+    {
+      "path": "pkg/splash.png",
+      "bytes": 14712,
+      "sha256": "2366a8490983f0bab4f9eb7d6e4119686c35e9244aad7c956ff85f31e07ed83c",
+      "group": "fork_identity"
+    },
+    {
+      "path": "rust-modules/appkit/src/hud_format/fixtures/classic.plxhud",
+      "bytes": 5104,
+      "sha256": "43079f090bd7bc5675b22a57a12443069b4995937e28a263c827c02e3a3fffc5",
+      "group": "hud_examples"
+    },
+    {
+      "path": "rust-modules/appkit/src/hud_format/fixtures/hero-center.plxhud",
+      "bytes": 1938,
+      "sha256": "ee3bbd9db059fb57c915999bac958646950e1f911e93e8743608514a2683b4dd",
+      "group": "hud_examples"
+    },
+    {
+      "path": "rust-modules/appkit/src/hud_format/fixtures/minimal.plxhud",
+      "bytes": 1247,
+      "sha256": "eec958506df9ba081cff915433221360b571d86a402ed5fb0a90f9df0ee34325",
+      "group": "hud_examples"
+    },
+    {
+      "path": "rust-modules/appkit/src/hud_format/fixtures/palette.plxhud",
+      "bytes": 1629,
+      "sha256": "fe73ea758232db4bde7c759064d8b54af060ea7e01f849bd46e539b3d5bc2ea2",
+      "group": "hud_examples"
+    },
+    {
+      "path": "rust-modules/appkit/src/hud_format/fixtures/reference.plxhud",
+      "bytes": 8189,
+      "sha256": "7468520c73f9d04e71ef9e061702ff8ee44773e2eb2cd810d5e24b352edded0a",
+      "group": "hud_examples"
+    },
+    {
+      "path": "rust-modules/appkit/src/hud_format/fixtures/reference/assets/back10.svg",
+      "bytes": 211,
+      "sha256": "5e92560d875a2cc3fde0a3684bb1644943d4178f098484b98620e6c4b8968db9",
+      "group": "hud_examples"
+    },
+    {
+      "path": "rust-modules/appkit/src/hud_format/fixtures/reference/assets/eq.svg",
+      "bytes": 83,
+      "sha256": "6b98611f58b1cce96776b427c4229b718fc6577e45e172e684722a4429b8075b",
+      "group": "hud_examples"
+    },
+    {
+      "path": "rust-modules/appkit/src/hud_format/fixtures/reference/assets/fwd30.svg",
+      "bytes": 239,
+      "sha256": "55cf82199682e62c95b041d5f2cdff04f891b6be205b73844392b2ae1d511fee",
+      "group": "hud_examples"
+    },
+    {
+      "path": "rust-modules/appkit/src/hud_format/fixtures/reference/assets/gear.svg",
+      "bytes": 545,
+      "sha256": "d616afa2da925b24d7afb2e9eb703808de7cbae2ca4444dd07a3c13e80e9cd96",
+      "group": "hud_examples"
+    },
+    {
+      "path": "rust-modules/appkit/src/hud_format/fixtures/reference/assets/list.svg",
+      "bytes": 81,
+      "sha256": "fdca72c9593fe35d97056b32cf3d2e0920594b6c0d0334aa8549d5ca4c55582f",
+      "group": "hud_examples"
+    },
+    {
+      "path": "rust-modules/appkit/src/hud_format/fixtures/reference/assets/subs-bubble.svg",
+      "bytes": 67,
+      "sha256": "07c75213430d8eb06708504bd38c384cec3ed487bc64501c3bcb36ddd431b124",
+      "group": "hud_examples"
+    },
+    {
+      "path": "rust-modules/appkit/src/hud_format/fixtures/rising-tabs.plxhud",
+      "bytes": 8844,
+      "sha256": "6e135a98390833a1f04143f54914ceb6b1f8a76084e6af4823e0976fe66c1f10",
+      "group": "hud_examples"
+    },
+    {
+      "path": "rust-modules/appkit/src/hud_format/fixtures/rising-tabs/assets/eq.svg",
+      "bytes": 83,
+      "sha256": "6b98611f58b1cce96776b427c4229b718fc6577e45e172e684722a4429b8075b",
+      "group": "hud_examples"
+    },
+    {
+      "path": "rust-modules/appkit/src/hud_format/fixtures/rising-tabs/assets/subs-bubble.svg",
+      "bytes": 67,
+      "sha256": "07c75213430d8eb06708504bd38c384cec3ed487bc64501c3bcb36ddd431b124",
+      "group": "hud_examples"
+    },
+    {
+      "path": "rust-modules/appkit/src/hud_format/fixtures/tabs.plxhud",
+      "bytes": 2615,
+      "sha256": "09248fef10ad878874e5c1c606c10758e42e6078ea4034cb5552ebcdb3ad0913",
+      "group": "hud_examples"
+    },
+    {
+      "path": "site/hud/examples/classic.plxhud",
+      "bytes": 5104,
+      "sha256": "43079f090bd7bc5675b22a57a12443069b4995937e28a263c827c02e3a3fffc5",
+      "group": "hud_examples"
+    },
+    {
+      "path": "site/hud/examples/hero-center.plxhud",
+      "bytes": 1938,
+      "sha256": "ee3bbd9db059fb57c915999bac958646950e1f911e93e8743608514a2683b4dd",
+      "group": "hud_examples"
+    },
+    {
+      "path": "site/hud/examples/invalid/svg-gradient/assets/mark.svg",
+      "bytes": 80,
+      "sha256": "d9c56e9143732de431d9f9105bdc05f3ab48b1b120bb496abd2b702d647b1931",
+      "group": "hud_invalid"
+    },
+    {
+      "path": "site/hud/examples/minimal.plxhud",
+      "bytes": 1247,
+      "sha256": "eec958506df9ba081cff915433221360b571d86a402ed5fb0a90f9df0ee34325",
+      "group": "hud_examples"
+    },
+    {
+      "path": "site/hud/examples/palette.plxhud",
+      "bytes": 1629,
+      "sha256": "fe73ea758232db4bde7c759064d8b54af060ea7e01f849bd46e539b3d5bc2ea2",
+      "group": "hud_examples"
+    },
+    {
+      "path": "site/hud/examples/reference.plxhud",
+      "bytes": 8189,
+      "sha256": "7468520c73f9d04e71ef9e061702ff8ee44773e2eb2cd810d5e24b352edded0a",
+      "group": "hud_examples"
+    },
+    {
+      "path": "site/hud/examples/reference/assets/back10.svg",
+      "bytes": 211,
+      "sha256": "5e92560d875a2cc3fde0a3684bb1644943d4178f098484b98620e6c4b8968db9",
+      "group": "hud_examples"
+    },
+    {
+      "path": "site/hud/examples/reference/assets/eq.svg",
+      "bytes": 83,
+      "sha256": "6b98611f58b1cce96776b427c4229b718fc6577e45e172e684722a4429b8075b",
+      "group": "hud_examples"
+    },
+    {
+      "path": "site/hud/examples/reference/assets/fwd30.svg",
+      "bytes": 239,
+      "sha256": "55cf82199682e62c95b041d5f2cdff04f891b6be205b73844392b2ae1d511fee",
+      "group": "hud_examples"
+    },
+    {
+      "path": "site/hud/examples/reference/assets/gear.svg",
+      "bytes": 545,
+      "sha256": "d616afa2da925b24d7afb2e9eb703808de7cbae2ca4444dd07a3c13e80e9cd96",
+      "group": "hud_examples"
+    },
+    {
+      "path": "site/hud/examples/reference/assets/list.svg",
+      "bytes": 81,
+      "sha256": "fdca72c9593fe35d97056b32cf3d2e0920594b6c0d0334aa8549d5ca4c55582f",
+      "group": "hud_examples"
+    },
+    {
+      "path": "site/hud/examples/reference/assets/subs-bubble.svg",
+      "bytes": 67,
+      "sha256": "07c75213430d8eb06708504bd38c384cec3ed487bc64501c3bcb36ddd431b124",
+      "group": "hud_examples"
+    },
+    {
+      "path": "site/hud/examples/rising-tabs.plxhud",
+      "bytes": 8844,
+      "sha256": "6e135a98390833a1f04143f54914ceb6b1f8a76084e6af4823e0976fe66c1f10",
+      "group": "hud_examples"
+    },
+    {
+      "path": "site/hud/examples/rising-tabs/assets/eq.svg",
+      "bytes": 83,
+      "sha256": "6b98611f58b1cce96776b427c4229b718fc6577e45e172e684722a4429b8075b",
+      "group": "hud_examples"
+    },
+    {
+      "path": "site/hud/examples/rising-tabs/assets/subs-bubble.svg",
+      "bytes": 67,
+      "sha256": "07c75213430d8eb06708504bd38c384cec3ed487bc64501c3bcb36ddd431b124",
+      "group": "hud_examples"
+    },
+    {
+      "path": "site/hud/examples/tabs.plxhud",
+      "bytes": 2615,
+      "sha256": "09248fef10ad878874e5c1c606c10758e42e6078ea4034cb5552ebcdb3ad0913",
+      "group": "hud_examples"
+    },
+    {
+      "path": "site/icons/apple-touch-icon.png",
+      "bytes": 2855,
+      "sha256": "de073ca1a58804a8a7e8cea4a2811ad5748e9b5b11f82a40a00eaf8296ddff57",
+      "group": "site_identity"
+    },
+    {
+      "path": "site/icons/brand-mark.png",
+      "bytes": 3395,
+      "sha256": "dc3899216fc041afddb2c74bd7bc0ac98270b8cfbb0f471af7cabf52cfbcbfc8",
+      "group": "site_identity"
+    },
+    {
+      "path": "site/icons/favicon-32.png",
+      "bytes": 601,
+      "sha256": "bdaf6b566196517dbe3cd7abb7df1614527fea946f74ad351c8ba95397aa94b6",
+      "group": "site_identity"
+    },
+    {
+      "path": "site/icons/favicon-48.png",
+      "bytes": 932,
+      "sha256": "30ca7e4653f0a04b9f25842892aeea2171f25a6cbe922d431a650b4fb4394e1b",
+      "group": "site_identity"
+    },
+    {
+      "path": "site/media/closeup-fan-caligari.jpg",
+      "bytes": 36890,
+      "sha256": "f3ce3f9a7e4f032602eb329f153c64e1ed309a8767ce8c0c261d7b8155dec262",
+      "group": "site_media"
+    },
+    {
+      "path": "site/media/closeup-fan-cosmos.jpg",
+      "bytes": 21252,
+      "sha256": "770df1138ad4f016fbf3e19f83a6bd3525673a57d98f2e6fcdb84d7d6d491a12",
+      "group": "site_media"
+    },
+    {
+      "path": "site/media/closeup-fan-elephants.jpg",
+      "bytes": 24006,
+      "sha256": "81251d72bbfcea831b4c91a1a66fd445f48b7e81d385527a7a4873b2538ae570",
+      "group": "site_media"
+    },
+    {
+      "path": "site/media/closeup-glass-glow.png",
+      "bytes": 3948,
+      "sha256": "10d5b2b27553b60eae982819f5a7d70c613595ad938121ff12716c1f3f88f6a0",
+      "group": "site_media"
+    },
+    {
+      "path": "site/media/closeup-glass-narrow-glow.png",
+      "bytes": 2355,
+      "sha256": "6c58d6055e60d12a8d81d765968aa376531df5fb8a60de87630f4bbcf7d10179",
+      "group": "site_media"
+    },
+    {
+      "path": "site/media/closeup-glass-narrow.jpg",
+      "bytes": 67867,
+      "sha256": "1e691d947e9e21865f1bcaa9f4134bfd7523f43af0a5bfaaa1c0c1fc53a14769",
+      "group": "site_media"
+    },
+    {
+      "path": "site/media/closeup-glass-narrow.webp",
+      "bytes": 24138,
+      "sha256": "a5810d267b15c3f6895ff8d6ed5119f509a5119809dcd55981f30bec1b876352",
+      "group": "site_media"
+    },
+    {
+      "path": "site/media/closeup-glass.jpg",
+      "bytes": 106671,
+      "sha256": "0f0720e7ac0542d91ec3fd6c3c0a87736aadd37c8a36140dcb3b2e5392c9741b",
+      "group": "site_media"
+    },
+    {
+      "path": "site/media/closeup-glass.webp",
+      "bytes": 43412,
+      "sha256": "8a190928dab9475bd29b04d7ff983924f406d957ac6edd98afae393550476ba2",
+      "group": "site_media"
+    },
+    {
+      "path": "site/media/closeup-player-glow.png",
+      "bytes": 3066,
+      "sha256": "6cbb26ac22f25c2d27fc3d5acd41bda39b16adee779fa0b9006d8471259d0006",
+      "group": "site_media"
+    },
+    {
+      "path": "site/media/closeup-player-narrow.jpg",
+      "bytes": 71971,
+      "sha256": "6ab96c92e7e16bcd630ba22b9270ca6f73b8299496102c7ccaba33d7056a652b",
+      "group": "site_media"
+    },
+    {
+      "path": "site/media/closeup-player-narrow.webp",
+      "bytes": 37706,
+      "sha256": "5de3089c06391f28a3ca0b273d72272052b8026c8a5202dfada8150f69e6beae",
+      "group": "site_media"
+    },
+    {
+      "path": "site/media/closeup-player.jpg",
+      "bytes": 116092,
+      "sha256": "d66c7605fd19a5f709b2ed7d2fecd590cba2d2542d93690cfaf241a6dbf9acee",
+      "group": "site_media"
+    },
+    {
+      "path": "site/media/closeup-player.webp",
+      "bytes": 45570,
+      "sha256": "8b4c5b9677a5fa1192a66a3fc6e71bfa87e2f38c78ce7395fc413ec56fa6e893",
+      "group": "site_media"
+    },
+    {
+      "path": "site/media/closeup-tiles-glow.png",
+      "bytes": 3901,
+      "sha256": "20ef9ba498112763f4b9b9cdc6e617f1126018d76b37c741d0134f4a283c3885",
+      "group": "site_media"
+    },
+    {
+      "path": "site/media/closeup-tiles-narrow.jpg",
+      "bytes": 136344,
+      "sha256": "d9592053d98203fadb2c41d8409f1e93f157428124130d26d30d955f0953cdc3",
+      "group": "site_media"
+    },
+    {
+      "path": "site/media/closeup-tiles-narrow.webp",
+      "bytes": 82070,
+      "sha256": "f9bd6c79cb96ff8556c46d49b458679ac816a7428f50d39c2cada694fbe89645",
+      "group": "site_media"
+    },
+    {
+      "path": "site/media/closeup-tiles.jpg",
+      "bytes": 327860,
+      "sha256": "61edc274b9b16f686bb99127c5d91a7644607c4af2797d7f424d4a38fd7b54df",
+      "group": "site_media"
+    },
+    {
+      "path": "site/media/closeup-tiles.webp",
+      "bytes": 150258,
+      "sha256": "d7cb07dc327e05c1934fc0b64682ded214859c8f8eb31f7857cb3a83c7ed886d",
+      "group": "site_media"
+    },
+    {
+      "path": "site/media/feel-1080p60.av1.mp4",
+      "bytes": 10943515,
+      "sha256": "89ca472bef2c1fab2407e4c09cf85bb4d640b6ee9bdb95ad87c48f38f7509ae2",
+      "group": "site_media"
+    },
+    {
+      "path": "site/media/feel-1080p60.h264.mp4",
+      "bytes": 11948040,
+      "sha256": "7758670a3ea17738d7202c1661ad6fe44dac67bc9fbafeca02b010df62e11316",
+      "group": "site_media"
+    },
+    {
+      "path": "site/media/feel-720p60.av1.mp4",
+      "bytes": 6047643,
+      "sha256": "802e35e56a2b1a7ccc4f547bb99ce036fefd9ae6a5e99b4cdb2b65055983a3ed",
+      "group": "site_media"
+    },
+    {
+      "path": "site/media/feel-720p60.h264.mp4",
+      "bytes": 6602583,
+      "sha256": "8c0240a17ccb0506f01eae8406cd2b00628ecc9a936969cbf69156adb0843253",
+      "group": "site_media"
+    },
+    {
+      "path": "site/media/feel-glow-narrow.png",
+      "bytes": 2351,
+      "sha256": "68b760dfc71ffd4767ec529f1f65de09d9398052cbe86170f22fad3efd8796da",
+      "group": "site_media"
+    },
+    {
+      "path": "site/media/feel-glow.png",
+      "bytes": 9309,
+      "sha256": "2043cb5ff2f9a76b2cb6ed1ab0afe0349d4d3016d432937118be387a407f007a",
+      "group": "site_media"
+    },
+    {
+      "path": "site/media/feel-poster-narrow.jpg",
+      "bytes": 64171,
+      "sha256": "9e6fef0e3536648c6f8a854a0c1ffb12e3aa6bf8888b7828d768c5171996fcd1",
+      "group": "site_media"
+    },
+    {
+      "path": "site/media/feel-poster.jpg",
+      "bytes": 166414,
+      "sha256": "3940ea86d07f1ddd15bad7954e8b39a4c630cca2ad203cef9ec3b9c4002e4f92",
+      "group": "site_media"
+    },
+    {
+      "path": "site/media/og-card.jpg",
+      "bytes": 71041,
+      "sha256": "ae13602fdbe979f4e32c5547840c75ff0b77fcd107c06836d188d7d80782fb6f",
+      "group": "site_media"
+    },
+    {
+      "path": "tests/fixtures/ass-faces/face-00.ttf",
+      "bytes": 832,
+      "sha256": "02bb6132e6c359e87378a35803f30f0a7f305103c22d3641347b36fb7d2bd171",
+      "group": "synthetic_fonts"
+    },
+    {
+      "path": "tests/fixtures/ass-faces/face-01.ttf",
+      "bytes": 832,
+      "sha256": "3c3bfea236ace8a7c6cf6b1b8cf531571b09cb6c6e7d101aa810a25752dd357b",
+      "group": "synthetic_fonts"
+    },
+    {
+      "path": "tests/fixtures/ass-faces/face-02.ttf",
+      "bytes": 832,
+      "sha256": "4e77cb90dae16a1c3cb38f9020f5ed4e01e3271b3986a0e3fcefc4f90b8b5a92",
+      "group": "synthetic_fonts"
+    },
+    {
+      "path": "tests/fixtures/ass-faces/face-03.ttf",
+      "bytes": 832,
+      "sha256": "7a3839130cd357c6f7186d933c52bb8df61d10009f865c2d119ee0b246c29cf8",
+      "group": "synthetic_fonts"
+    },
+    {
+      "path": "tests/fixtures/ass-faces/face-04.ttf",
+      "bytes": 832,
+      "sha256": "26571f43d2131471b498905a0fffbdb849191f5cefbc449e592d9282f2957480",
+      "group": "synthetic_fonts"
+    },
+    {
+      "path": "tests/fixtures/ass-faces/face-05.ttf",
+      "bytes": 832,
+      "sha256": "da72697225b4b9b7098e863563aa8437f1371e89a23ae84513ee934fc84b939e",
+      "group": "synthetic_fonts"
+    },
+    {
+      "path": "tests/fixtures/ass-faces/face-06.ttf",
+      "bytes": 832,
+      "sha256": "aa891eac7837b2f3367c3d2d9a55dcb5727f4755e13c77c478d229f6c940a828",
+      "group": "synthetic_fonts"
+    },
+    {
+      "path": "tests/fixtures/ass-faces/face-07.ttf",
+      "bytes": 832,
+      "sha256": "5ceeb32a701c7dde36307ef655c29d9df9b38389c3b312680b30ddb049e50a72",
+      "group": "synthetic_fonts"
+    },
+    {
+      "path": "tests/fixtures/ass-faces/face-08.ttf",
+      "bytes": 832,
+      "sha256": "754e772e7a8c4f4e9ca464de5c228c1e87b260b4b3b3e1137cb242f08c36b1b8",
+      "group": "synthetic_fonts"
+    },
+    {
+      "path": "tests/fixtures/ass-faces/face-09.ttf",
+      "bytes": 832,
+      "sha256": "a73981e65e5f144d63640ac61cf210b6e69b57e702a830e6558355c7277abc20",
+      "group": "synthetic_fonts"
+    },
+    {
+      "path": "tests/fixtures/ass-faces/face-10.ttf",
+      "bytes": 832,
+      "sha256": "8255d225489c1f05cf06709124a7c8beccd60bedebf3414a419fba670680bb0b",
+      "group": "synthetic_fonts"
+    },
+    {
+      "path": "tests/fixtures/ass-faces/face-11.ttf",
+      "bytes": 832,
+      "sha256": "b127c325a0a088d423f63625111708c85bb8f260e2e646251e7431e879110a69",
+      "group": "synthetic_fonts"
+    },
+    {
+      "path": "tests/fixtures/ass-faces/face-12.ttf",
+      "bytes": 832,
+      "sha256": "135dbe4a325a84a9d4a055dec1d73304a1cf808b7782333c98605824d9c8f259",
+      "group": "synthetic_fonts"
+    },
+    {
+      "path": "tests/fixtures/ass-faces/face-13.ttf",
+      "bytes": 832,
+      "sha256": "4c69ee587c025e62bbde0db6a38b1f9080e72ac2ff659190d8820a0792d98902",
+      "group": "synthetic_fonts"
+    },
+    {
+      "path": "tests/fixtures/ass-terminated-header.bin",
+      "bytes": 521,
+      "sha256": "9f9fc4aae5eb5f1bfb9d95c23008cd9dc4f777e6f4b97f88198658bb9970ff43",
+      "group": "synthetic_media"
+    },
+    {
+      "path": "tests/fixtures/ass-terminated-header.mkv",
+      "bytes": 7262,
+      "sha256": "72aa71571d73c1ff71d0c0c0e4ff2e7d2509dc67b72d3f1f765c88a8f1ced177",
+      "group": "synthetic_media"
+    },
+    {
+      "path": "tests/fixtures/dovi-p7-fel-rpu.bin",
+      "bytes": 384,
+      "sha256": "b2b27714b7279c4e24d1a795cb6f95d3ad06745db96d360698ee0932184117a0",
+      "group": "dovi_mit"
+    },
+    {
+      "path": "tests/fixtures/dovi-p7-mel-rpu.bin",
+      "bytes": 183,
+      "sha256": "cabda945d36cd4c3eca9c2df05cf387562e648e3250be28632c9b2991f2ec60b",
+      "group": "dovi_mit"
+    },
+    {
+      "path": "tests/fixtures/dovi-p7-mel-to-81-rpu.bin",
+      "bytes": 142,
+      "sha256": "2b746d62d5fe9be304a9b598657d4910a403107479df77a54d85d5ebe1e84eba",
+      "group": "dovi_mit"
+    },
+    {
+      "path": "tests/fixtures/dts-core-frame.dts",
+      "bytes": 1884,
+      "sha256": "e6eb6c42aa7c03db1e7355f4aed217273026ff54959a42a66f96f00d893ee6fa",
+      "group": "synthetic_media"
+    },
+    {
+      "path": "tests/fixtures/gbk-subrip.mkv",
+      "bytes": 588,
+      "sha256": "dbc0fcd55743f5dc83af8487401a8e79b913e0b7487a59223f231b9dc07e1954",
+      "group": "synthetic_media"
+    },
+    {
+      "path": "tests/fixtures/mkv_zlib_subs.mkv",
+      "bytes": 12834,
+      "sha256": "4d0841bda9d5b414b79b25f251eab6f78a2b758ca0516b1a816831242a102716",
+      "group": "synthetic_media"
+    },
+    {
+      "path": "tools/tv-enhancements/app/icon.png",
+      "bytes": 2399,
+      "sha256": "4e13fdd85689054cb13a1a66c5823f9bcb18f945cd835e80b1a19e98fb7c7bf2",
+      "group": "toolbox"
+    },
+    {
+      "path": "tools/tv-enhancements/app/icon.svg",
+      "bytes": 365,
+      "sha256": "8e0e68731b1a0dec10203f9266b838421872c67c1b534f2e5035ad5a0285cdee",
+      "group": "toolbox"
+    }
+  ],
+  "working_tree_update": "Publication candidate retains all asset bytes from the reviewed revision; the owner chose to retain the approved app identity."
+}

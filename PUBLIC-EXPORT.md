@@ -1,0 +1,53 @@
+# Public source — NOT A BINARY RELEASE
+
+This local repository starts from a clean source snapshot of Plx CX Enhanced.
+No private Git history, ignored inputs, installers, firmware, credentials or
+workspace backups were copied. The owner approved publication to [https://github.com/jameshmcvay/plx-cx-enhanced-public](https://github.com/jameshmcvay/plx-cx-enhanced-public)
+on 30 November 2026. All GitHub workflow jobs are
+explicitly disabled, including release, Pages, nightly and reusable build jobs.
+The site CNAME is an invalid placeholder. Do not enable workflows wholesale.
+
+See the [combined export review](docs/public-export-review.md) for the concrete
+remaining issues and publication order, and the [publication checklist](docs/publication-checklist.md)
+for the reviewed revisions, evidence and outstanding owner decisions. The separate [rootkit source](https://github.com/jameshmcvay/lg-cx-rootkit-public/tree/43e7f36147c3822083f1336f202e552f26720ba5) is now public; Both source repositories are now public.
+
+## Before shipping installers or enabling services
+
+- The approved blue-chevron icon is retained by owner decision. Public app/service
+  replacement-versus-coexistence remains a binary-release decision.
+- Telemetry defaults to off in Make and release workflows; see
+  [the build policy](docs/cx-telemetry-build.md). A full ARM package and final
+  release qualification remain outstanding.
+- DTS local-input integration is implemented: see [the build guide](docs/cx-dts-build.md).
+  Public downloads must still omit firmware-derived assets. An on-TV asset import
+  flow is not implemented; a DTS-enabled package must be built locally.
+- Root provisioning source and manual setup/recovery guidance are now public.
+  This is not an automatic installer or new TV qualification. [The dependency audit](docs/cx-rootkit-public-audit.md)
+  verified both pinned inputs from the official release. The [setup map](docs/cx-root-setup.md) records access,
+  historical evidence and remaining gaps; no automatic installer is claimed.
+- Fork contact/privacy screens now describe the public issue tracker and
+  unavailable private reporting. Nightly feeds are empty, the site uses an invalid placeholder,
+  and its CI dashboard reads local data only; see [destination review](docs/public-destinations.md).
+  Historical references and upstream attribution remain; they must not be mistaken
+  for support, hosted services or privacy commitments for this fork.
+- Audit screenshots/third-party fixture provenance and complete the licensing and
+  corresponding-source checks for the actual public artifact.
+- Run build and test gates on the final public tree. Source scans are not build or
+  device qualification. Workflow-policy tests require every job to remain disabled; enabling selected
+  fork workflows requires a deliberate policy and test update.
+
+Documentation-only host paths and LAN addresses were replaced with examples.
+Historical logs are retained for dependency/reference continuity, but their copied
+text is sanitised and not a fresh measurement. Five historical release records
+have telemetry endpoint literals omitted. The optional upstream OpenAPI reference
+with credential-shaped examples is omitted. Code/test fixtures were retained.
+
+`SOURCE-PROVENANCE.json` records the source revision and transformations without
+copying private history. Upstream source attribution, LICENSE, LICENSING.md,
+THIRD-PARTY-NOTICES.md and component licence texts remain in place.
+
+The export manifest and provenance describe the initial snapshot at `59963bc`.
+Subsequent development is recorded in Git; those initial hashes are not a manifest
+of every later working tree.
+
+The current fresh publication candidate is described in [PUBLICATION-SNAPSHOT.md](PUBLICATION-SNAPSHOT.md).
