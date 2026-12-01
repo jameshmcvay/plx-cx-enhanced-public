@@ -3,8 +3,9 @@
 This local repository starts from a clean source snapshot of Plx CX Enhanced.
 No private Git history, ignored inputs, installers, firmware, credentials or
 workspace backups were copied. The owner approved publication to [https://github.com/jameshmcvay/plx-cx-enhanced-public](https://github.com/jameshmcvay/plx-cx-enhanced-public)
-on 30 November 2026. All GitHub workflow jobs are
-explicitly disabled, including release, Pages, nightly and reusable build jobs.
+on 30 November 2026. The read-only public source-audit workflow was subsequently
+authorized and enabled. Release, Pages, nightly and reusable build jobs remain
+explicitly disabled.
 Dependabot’s version-update recipe is retained at `ci/dependabot.disabled.yml`,
 outside GitHub’s active configuration path. The site CNAME is an invalid placeholder. Do not enable workflows wholesale.
 
@@ -17,8 +18,8 @@ for the reviewed revisions, evidence and outstanding owner decisions. The separa
 - The approved blue-chevron icon is retained by owner decision. Public app/service
   replacement-versus-coexistence remains a binary-release decision.
 - Telemetry defaults to off in Make and release workflows; see
-  [the build policy](docs/cx-telemetry-build.md). A full ARM package and final
-  release qualification remain outstanding.
+  [the build policy](docs/cx-telemetry-build.md). Local stable ARM packaging and source-bundle checks have passed; final
+  device and distribution qualification remain outstanding.
 - DTS local-input integration is implemented: see [the build guide](docs/cx-dts-build.md).
   Public downloads must still omit firmware-derived assets. An on-TV asset import
   flow is not implemented; a DTS-enabled package must be built locally.
@@ -34,8 +35,9 @@ for the reviewed revisions, evidence and outstanding owner decisions. The separa
 - Audit screenshots/third-party fixture provenance and complete the licensing and
   corresponding-source checks for the actual public artifact.
 - Run build and test gates on the final public tree. Source scans are not build or
-  device qualification. Workflow-policy tests require every job to remain disabled; enabling selected
-  fork workflows requires a deliberate policy and test update.
+  device qualification. Workflow-policy tests permit the read-only public source-audit job
+  and require all other jobs to remain disabled; further activation requires a deliberate
+  policy and test update.
 
 Documentation-only host paths and LAN addresses were replaced with examples.
 Historical logs are retained for dependency/reference continuity, but their copied
