@@ -131,3 +131,12 @@ local package adds the private DTS payload; public app files were compared and
 matched, but this is not fresh provisioning or DTS qualification of the bare
 public download. Rollback and reinstall preserved settings. Distribution and
 workflow gates below remain separate from this device evidence.
+
+## Source publication complete — 1 December 2026
+
+The owner chose source distribution with local build/manual setup instructions,
+and deferred downloadable installers. The repository is public; README entry
+points cover the client, public DTS builder, rootkit and startup toolkit. Device
+acceptance is recorded above. Firmware payloads and private history remain excluded.
+Read-only source-audit CI remains enabled; publishing workflows remain disabled.
+The earlier binary-release holds remain applicable only to a future binary release.

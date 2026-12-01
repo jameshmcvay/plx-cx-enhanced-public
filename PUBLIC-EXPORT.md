@@ -1,6 +1,6 @@
-# Public source — NOT A BINARY RELEASE
+# Public source distribution
 
-This local repository starts from a clean source snapshot of Plx CX Enhanced.
+This public repository starts from a clean source snapshot of Plx CX Enhanced.
 No private Git history, ignored inputs, installers, firmware, credentials or
 workspace backups were copied. The owner approved publication to [https://github.com/jameshmcvay/plx-cx-enhanced-public](https://github.com/jameshmcvay/plx-cx-enhanced-public)
 on 30 November 2026. The read-only public source-audit workflow was subsequently
@@ -11,9 +11,21 @@ outside GitHub’s active configuration path. The site CNAME is an invalid place
 
 See the [combined export review](docs/public-export-review.md) for the concrete
 remaining issues and publication order, and the [publication checklist](docs/publication-checklist.md)
-for the reviewed revisions, evidence and outstanding owner decisions. The separate [rootkit source](https://github.com/jameshmcvay/lg-cx-rootkit-public/tree/43e7f36147c3822083f1336f202e552f26720ba5) is now public; Both source repositories are now public.
+for the reviewed revisions, evidence and outstanding owner decisions. The separate [rootkit source](https://github.com/jameshmcvay/lg-cx-rootkit-public/tree/43e7f36147c3822083f1336f202e552f26720ba5) is public as well.
 
-## Before shipping installers or enabling services
+## Current publication scope
+
+On 1 December 2026 the owner chose to finish this publication as source with local
+build instructions, without a downloadable installer. The public README links the
+DTS kit, rootkit and manual companion setup. [Device acceptance](docs/cx-public-device-acceptance.md)
+records the tested public app with locally supplied DTS assets on the provisioned CX.
+Private history, credentials, raw device captures and firmware payloads remain private.
+
+The following items apply only if binary distribution or hosted services are pursued
+later. They do not represent unfinished work in this source-only publication, and
+this scope decision does not resolve or waive their recorded review requirements.
+
+## Deferred installer and service work
 
 - The approved blue-chevron icon is retained by owner decision. Public app/service
   replacement-versus-coexistence remains a binary-release decision.

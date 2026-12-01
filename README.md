@@ -1,7 +1,8 @@
 # Plx CX Enhanced
 
-**Public source only — no qualified installer release yet.**
-See [export status and remaining release work](PUBLIC-EXPORT.md).
+**Available as source. Build locally; no prebuilt installer is distributed.**
+Start with the [CX setup map](docs/cx-root-setup.md) and
+[local DTS build guide](docs/cx-dts-build.md).
 
 An LG CX-focused fork with DTS passthrough support, Dolby Vision handling, richer
 playback controls, and a startup toolkit for rooted webOS televisions.
@@ -79,12 +80,15 @@ existing setup to offer the countdown and reapply selected temporary enhancement
 Persistent app installation does not make runtime DTS patches permanent. Firmware
 updates and other TV models are not covered by the recorded installation result.
 
-## Repository and release status
+## Source distribution
 
-The source is public at [plx-cx-enhanced-public](https://github.com/jameshmcvay/plx-cx-enhanced-public). There is no
-qualified installer release or binary download from this fork yet. Historical private build
-qualification does not establish public installation support. The read-only public source-audit
-workflow is active; release, nightly, Pages and other publishing jobs remain disabled.
+The source is public at [plx-cx-enhanced-public](https://github.com/jameshmcvay/plx-cx-enhanced-public). This fork is distributed as source, with local build and manual setup instructions.
+No prebuilt installer is planned for this publication. Root access, the startup helpers,
+and locally built DTS inputs are separate setup steps; cloning or building Plx does not
+provision them automatically. Firmware-derived DTS payloads are not distributed.
+
+The read-only public source-audit workflow is active. Installer releases, nightlies,
+Pages and other publishing jobs remain disabled. See [publication scope](PUBLIC-EXPORT.md).
 
 Device testing on the existing provisioned CX is recorded in
 [the acceptance report](docs/cx-public-device-acceptance.md), including the distinction
@@ -93,8 +97,9 @@ between the public app and the locally bundled DTS payload.
 ## Building and documentation
 
 - [Build and test guide](docs/building.md) for the inherited client build.
-- [Private CX packaging procedure](docs/cx-private-release.md) for the household
-  build and its stable-only companion services. Its private payload must not be published.
+- [Local DTS build and packaging guide](docs/cx-dts-build.md), using the public
+  DTS kit and your own firmware inputs; no private repository is required.
+- [Root and companion setup map](docs/cx-root-setup.md) for the separate provisioning steps.
 - [Startup toolkit](tools/tv-enhancements/README.md) for the enhancement coordinator.
 - [Integration review](docs/cx-upstream-rebase-evaluation.md) for retained CX
   behaviour and integration evidence.
