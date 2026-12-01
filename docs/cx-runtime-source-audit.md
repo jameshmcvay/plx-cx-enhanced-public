@@ -72,13 +72,22 @@ linking their compiled forms into other programs. Their other LGPL obligations a
 thereby erased. The checked public archives and pinned recipes are preserved with the
 local audit evidence; they have not yet been incorporated into the release source collector.
 
+## Installed SDK identity
+
+The macOS ARM SDK download matches the pinned SHA-256
+`954333694ab1fe1f7737e81a0be1e3188cdfffc1a119c81c86f5fcebf1857c45`.
+All **11 compared inputs match its bytes exactly**: the eight distinct startup object files,
+`libgcc.a`, `libc_nonshared.a`, and `arm-webos-linux-gnueabi-gcc.br_real`.
+This binds the installed runtime inputs to the published SDK and its pinned recipe trail.
+It is not a rebuild of the SDK from source, or proof that arbitrary local SDK modifications
+would retain the same permissions.
+
 ## What remains unresolved
 
-1. **Installed SDK to source attribution.** The source recipes, archive checksums, linked
-   member names and hashes of the installed startup objects are recorded. We have not rebuilt
-   the SDK runtime objects from those recipes or compared all of them against the pinned SDK
-   download. Finish that attribution and the per-member source/permission mapping before
-   changing the source collector's runtime status to cleared.
+1. **Artifact-specific runtime coverage.** Acquisition and installed-SDK identity are now
+   evidenced. Finish the per-member source/permission mapping and preserve its build conditions
+   in the release materials before changing the source collector's runtime status to cleared.
+   Do not treat the mere presence of a GCC exception text as a blanket clearance.
 2. **LG-specific libraries.** `libplayerAPIs.so.1` and `libpf-1.0.so.1` appear in the actual
    dynamic dependency list. ACB is opened at runtime in `src/video_plane.c`, so `DT_NEEDED`
    alone is not the complete inventory. Ordinary C/POSIX runtime libraries and proprietary
