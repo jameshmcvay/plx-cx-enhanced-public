@@ -86,6 +86,10 @@ qualified installer release or binary download from this fork yet. Historical pr
 qualification does not establish public installation support. The read-only public source-audit
 workflow is active; release, nightly, Pages and other publishing jobs remain disabled.
 
+Device testing on the existing provisioned CX is recorded in
+[the acceptance report](docs/cx-public-device-acceptance.md), including the distinction
+between the public app and the locally bundled DTS payload.
+
 ## Building and documentation
 
 - [Build and test guide](docs/building.md) for the inherited client build.
