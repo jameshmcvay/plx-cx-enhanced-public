@@ -61,6 +61,56 @@ class BundleTests(unittest.TestCase):
         self.write()
         return validate(self.path, **kwargs)
 
+    def test_runtime_materials_cannot_be_omitted(self):
+        from runtime_sources import POLICY_PATH, review_record
+        self.add_runtime_review()
+        policy = json.loads(self.contents[POLICY_PATH][0])
+        policy['source_materials'] = [{'path': 'gcc.tar.xz', 'sha256': '0' * 64}]
+        data = canonical(policy)
+        self.contents[POLICY_PATH] = (data, 0o644)
+        self.manifest['runtime_source_review'] = review_record(data)
+        self.refresh()
+        with self.assertRaisesRegex(ValueError, 'runtime'):
+            self.check()
+
+    def add_runtime_material(self):
+        from runtime_sources import POLICY_PATH, review_record, material_records
+        self.add_runtime_review()
+        policy = json.loads(self.contents[POLICY_PATH][0])
+        data = b'fixture source archive'
+        policy['source_materials'] = [{'path': 'gcc.tar.xz', 'sha256': digest(data)}]
+        encoded = canonical(policy)
+        self.contents[POLICY_PATH] = (encoded, 0o644)
+        self.manifest['runtime_source_review'] = review_record(encoded)
+        self.manifest['runtime_source_materials'] = material_records(policy)
+        self.contents['dependencies/runtime-audit/gcc.tar.xz'] = (data, 0o644)
+        self.refresh()
+
+    def test_runtime_materials_valid(self):
+        self.add_runtime_material()
+        self.check()
+
+    def test_runtime_materials_reject_changed_bytes_even_with_refreshed_file_hashes(self):
+        self.add_runtime_material()
+        self.contents['dependencies/runtime-audit/gcc.tar.xz'] = (b'altered', 0o644)
+        self.refresh()
+        with self.assertRaisesRegex(ValueError, 'altered runtime material'):
+            self.check()
+
+    def test_runtime_materials_reject_missing_archive(self):
+        self.add_runtime_material()
+        del self.contents['dependencies/runtime-audit/gcc.tar.xz']
+        self.refresh()
+        with self.assertRaisesRegex(ValueError, 'missing or altered runtime material'):
+            self.check()
+
+    def test_current_collector_requires_material_policy(self):
+        self.add_runtime_review()
+        self.contents['ci/collect-source-inputs.py'] = (b'from runtime_sources import material_records', 0o644)
+        self.refresh()
+        with self.assertRaisesRegex(ValueError, 'material policy omitted'):
+            self.check()
+
     def test_runtime_policy_cannot_be_omitted_from_new_bundles(self):
         self.contents['ci/runtime_sources.py'] = (b'# runtime policy validator', 0o644)
         self.refresh()
@@ -69,7 +119,9 @@ class BundleTests(unittest.TestCase):
 
     def add_runtime_review(self):
         from runtime_sources import POLICY_PATH, blockers, review_record
-        policy = (Path(__file__).resolve().parents[1] / POLICY_PATH).read_bytes()
+        policy_data = json.loads((Path(__file__).resolve().parents[1] / POLICY_PATH).read_bytes())
+        policy_data.pop('source_materials', None)
+        policy = canonical(policy_data)
         self.contents[POLICY_PATH] = (policy, 0o644)
         self.contents['ci/runtime_sources.py'] = (b'# runtime policy validator', 0o644)
         self.manifest['runtime_source_review'] = review_record(policy)

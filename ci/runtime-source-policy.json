@@ -344,5 +344,27 @@
     "libcurl.so.4",
     "libcurl.so.5"
   ],
-  "release_clearance": "BLOCKED"
+  "release_clearance": "BLOCKED",
+  "source_materials": [
+    {
+      "path": "gcc-12.2.0.tar.xz",
+      "sha256": "e549cf9cf3594a00e27b6589d4322d70e0720cdd213f39beb4181e06926230ff",
+      "origin": "https://gcc.gnu.org/pub/gcc/releases/gcc-12.2.0/gcc-12.2.0.tar.xz"
+    },
+    {
+      "path": "glibc.tar.gz",
+      "sha256": "33fdcbc103f02ff1088f1bd3448d67885e7e4c0abf47eda53dc3bc4015111a60",
+      "origin": "https://github.com/openlgtv/glibc/archive/ddbe4400ebed0b7fb34e989a3ac7a73a71669bf9.tar.gz"
+    },
+    {
+      "path": "native-toolchain-recipes.tar.gz",
+      "sha256": "2c52738753167a576ec0069ddb5905e32aab6c9de0a6836a72c7d000cf086495",
+      "origin": "git archive --format=tar.gz a2787d6c9607f70a5946454fcd06d99909a7a604 in https://github.com/webosbrew/native-toolchain"
+    },
+    {
+      "path": "buildroot-recipes.tar.gz",
+      "sha256": "99b17a98220c2a2ba7a4ada8bfc35613414937bdcb89f947fe31ffba60bf9362",
+      "origin": "git archive --format=tar.gz 79af0e655b4ae9252a93ec55a2cd786b335c4a6c in https://github.com/openlgtv/buildroot-nc4"
+    }
+  ]
 }
