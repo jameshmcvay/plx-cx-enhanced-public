@@ -130,10 +130,19 @@ and hashes in `ci/runtime-source-policy.json`; neither command downloads missing
 GCC and glibc use the recorded source URLs. Generate the two recipe snapshots with
 `git archive --format=tar.gz COMMIT` in clones of the recorded repositories, using
 the full pinned commits in each material's `origin` field. Redirect each archive to
-its listed filename. The collector refuses a hash mismatch.
+its listed filename. For Buildroot, pass the recorded exclusion pathspecs after `--`.
+Two absolute symlinks from unrelated target-filesystem templates are represented by
+`omitted_absolute_symlinks` in the policy instead of live links in the archive. Their
+original paths and targets are preserved there; no compiler sources, patches or build
+recipes are removed. A source tree that needs those target templates can recreate the
+two symlinks from that map. The original git commit remains the provenance anchor.
+The collector refuses a hash mismatch.
 
 The Buildroot snapshot carries the GCC patches, glibc recipe and platform configuration;
 the native-toolchain snapshot carries the SDK build recipe. These are recipe snapshots,
 not proof that the entire SDK has been rebuilt from source. They contain no SDK binary
 archive or copied proprietary firmware. The package still needs artifact-specific
 compilation-condition review and LG-library classification before binary publication.
+
+The dormant release workflow still needs runtime-source provisioning and the new
+`--runtime-source-root` argument before it can be enabled; this change does not enable it.

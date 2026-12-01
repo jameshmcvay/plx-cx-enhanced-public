@@ -363,8 +363,12 @@
     },
     {
       "path": "buildroot-recipes.tar.gz",
-      "sha256": "99b17a98220c2a2ba7a4ada8bfc35613414937bdcb89f947fe31ffba60bf9362",
-      "origin": "git archive --format=tar.gz 79af0e655b4ae9252a93ec55a2cd786b335c4a6c in https://github.com/openlgtv/buildroot-nc4"
+      "sha256": "2e17e86553cc05b5d6b41746ec4bba21b40d6f809afdf3de80e81a7f5a198987",
+      "origin": "git archive --format=tar.gz 79af0e655b4ae9252a93ec55a2cd786b335c4a6c in https://github.com/openlgtv/buildroot-nc4; archive pathspecs: . :(exclude)board/canaan/k210-soc/rootfs_overlay/init :(exclude)package/skeleton-init-openrc/skeleton/etc/runlevels/default/sysv-rcs",
+      "omitted_absolute_symlinks": {
+        "board/canaan/k210-soc/rootfs_overlay/init": "/sbin/init",
+        "package/skeleton-init-openrc/skeleton/etc/runlevels/default/sysv-rcs": "/etc/init.d/sysv-rcs"
+      }
     }
   ]
 }
