@@ -83,8 +83,8 @@ updates and other TV models are not covered by the recorded installation result.
 
 The source is public at [plx-cx-enhanced-public](https://github.com/jameshmcvay/plx-cx-enhanced-public). There is no
 qualified installer release or binary download from this fork yet. Historical private build
-qualification does not establish public installation support. All workflow jobs
-are disabled until the fork-specific release configuration is reviewed.
+qualification does not establish public installation support. The read-only public source-audit
+workflow is active; release, nightly, Pages and other publishing jobs remain disabled.
 
 ## Building and documentation
 

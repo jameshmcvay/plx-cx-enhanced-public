@@ -2,7 +2,8 @@
 
 This records source-publication evidence and outstanding binary-release work.
 Rootkit source was published separately with owner approval on 30 November 2026.
-Plx source publication was subsequently approved. No workflow was enabled and no TV contacted.
+Plx source publication was subsequently approved. At that initial publication, no workflow
+was enabled and no TV contacted. The later source-audit activation is recorded below.
 The private originals and recovery backups remain separate.
 
 ## Historical pre-cleanup audit evidence
@@ -66,7 +67,7 @@ Proposed description: “A native Plex client enhanced for rooted LG CX TVs, wit
 integration and a boot-time TV enhancement toolkit. Based on GLinnik21/plx-native.”
 
 - [x] Fresh public history, fork privacy/contact wording and endpoint-free reporting defaults.
-- [x] Host gates pass; all workflow jobs disabled; nightly commands advertise no packages and
+- [x] Host gates passed for the recorded export; publishing jobs remain disabled; nightly commands advertise no packages and
   make no network query; site origins are invalid staging placeholders.
 - [x] Root/DTS responsibilities are separated in the setup documentation. Plx itself does not
   provision root or grant Developer Mode independence merely by installing an IPK.
@@ -92,9 +93,20 @@ currently overlap upstream and are shared by enhancement companions. Do not rena
 in isolation. The optional upstream HUD gallery is a separate service decision, documented in
 `public-destinations.md`; it is not a fork app-update feed.
 
+## Subsequent source-readiness work
+
+[PR #6](https://github.com/jameshmcvay/plx-cx-enhanced-public/pull/6) added the runtime coverage
+index and enabled read-only source-audit CI with owner authorization.
+[PR #7](https://github.com/jameshmcvay/plx-cx-enhanced-public/pull/7) packages the pinned runtime
+sources and recipe snapshots, preserving documented test-fixture and template-link transformations.
+[PR #8](https://github.com/jameshmcvay/plx-cx-enhanced-public/pull/8) provisions those materials
+on clean build machines; the actual Linux acquisition check passed. All other workflow jobs remain
+disabled. Local ARM/package and source-bundle validation have passed; these are not TV acceptance
+or a decision that binary distribution is cleared. See [the runtime audit](cx-runtime-source-audit.md).
+
 ## Hold until a separate binary-release review
 
-- ARM release build/package inspection and corresponding-source bundle validation.
+- Final release-artifact package inspection, matching source validation and recorded device acceptance.
 - No firmware-derived DTS libraries/DSP payloads in public downloads. Local DTS-enabled builds
   remain documented; an on-TV asset-import flow is not implemented.
 - Final stable branding/package identity, confidential reporting route, installation/recovery

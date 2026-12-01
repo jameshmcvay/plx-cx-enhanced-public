@@ -1,8 +1,8 @@
 # Telemetry build policy
 
 This public staging fork defaults to `TELEMETRY=off` for Make builds and for
-stable, release-candidate and nightly workflows. All workflow jobs remain disabled
-until the separate public-release review is complete.
+stable, release-candidate and nightly workflows. Publishing jobs remain disabled
+until the separate public-release review is complete; the read-only source audit is active.
 
 Off mode removes both Sentry/PostHog credential pairs from the compiler environment,
 even when supplied by the shell, Make command line or local JSON configuration.
@@ -14,8 +14,8 @@ The CI off-mode check rejects nonempty endpoint variables or a nonempty telemetr
 stamp. The Sentry upload step is skipped, so an off-mode release does not need a
 Sentry upload token. Local debug symbols and ELF/package checks are retained.
 Sentry Native remains linked: this change controls configuration and reporting,
-not dependency removal or package size. No full ARM artifact has yet been built
-and inspected for this staging policy.
+not dependency removal or package size. Local stable ARM packaging and source-bundle
+validation have passed. Those checks do not establish TV behavior or distribution clearance.
 
 ## Optional reporting builds
 

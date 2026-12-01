@@ -15,3 +15,7 @@ of this candidate. No build caches or ignored local configuration were copied.
 The owner approved this source publication. Actions, Pages, nightlies, telemetry,
 installers and TV deployment remain separate decisions. Keep existing disabled
 settings until explicitly authorized.
+
+Subsequent workflow authorization is recorded in [the publication checklist](docs/publication-checklist.md):
+read-only source-audit CI is active. Publishing workflows remain disabled. This does not change
+the historical snapshot hashes above.
