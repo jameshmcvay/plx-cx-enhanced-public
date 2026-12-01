@@ -24,7 +24,8 @@
   stages the repository and the guide.
 
 Public staging replaces the upstream activation contracts above with a strict disabled-job
-contract. Dormant job bodies retain their permission, dependency and packaging checks.
+contract, except the read-only public source-audit check. Dormant job bodies retain their
+permission, dependency and packaging checks.
 Text-level on purpose, like ci/test_ci_timeouts.py (no YAML library on a stock runner).
 """
 from __future__ import annotations
@@ -1250,9 +1251,26 @@ class FuzzWorkflow(unittest.TestCase):
 
 
 class PublicStagingWorkflows(unittest.TestCase):
-    def test_every_job_including_reusable_jobs_is_disabled(self):
+    def test_public_source_audit_is_read_only_and_runs_real_tests(self):
+        workflow = text("public-source-audit.yml")
+        self.assertIn("  pull_request:", workflow)
+        self.assertIn("  workflow_dispatch:", workflow)
+        self.assertIn("  contents: read", workflow)
+        self.assertNotIn(": write", workflow)
+        self.assertNotIn("secrets.", workflow)
+        self.assertNotIn("${{ false }}", workflow)
+        self.assertIn("timeout-minutes: 10", workflow)
+        self.assertIn("persist-credentials: false", workflow)
+        self.assertIn("python3 ci/test_source_bundle.py", workflow)
+        self.assertIn("python3 ci/test_ci_workflows.py", workflow)
+        jobs = workflow.split("\njobs:\n", 1)[1]
+        self.assertEqual(re.findall(r"(?m)^  ([A-Za-z0-9_-]+):\s*$", jobs), ["source-audit"])
+
+    def test_every_other_job_including_reusable_jobs_is_disabled(self):
         count = 0
         for workflow in sorted(WORKFLOWS.glob("*.yml")):
+            if workflow.name == "public-source-audit.yml":
+                continue
             jobs = workflow.read_text().split("\njobs:\n", 1)[1]
             for name in re.findall(r"(?m)^  ([A-Za-z0-9_-]+):\s*$", jobs):
                 with self.subTest(workflow=workflow.name, job=name):
