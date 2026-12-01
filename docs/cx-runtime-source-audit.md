@@ -70,7 +70,7 @@ The source headers checked in `csu/elf-init.c`, `stdlib/atexit.c`,
 `ports/sysdeps/unix/sysv/linux/arm/aeabi_read_tp.S` carry additional permission for
 linking their compiled forms into other programs. Their other LGPL obligations are not
 thereby erased. The checked public archives and pinned recipes are preserved with the
-local audit evidence; they have not yet been incorporated into the release source collector.
+local audit evidence; the release source collector now requires these four checksum-pinned archives.
 
 ## Installed SDK identity
 
@@ -89,7 +89,10 @@ eight glibc archive members and eight startup objects) to 16 pinned source files
 Each file records its SHA-256, permission notice and unresolved conditions review.
 This is a reference audit of the installer identified above, not an attestation about
 subsequent binaries. The source archive URLs and hashes locate external archives;
-the index does not itself include those archives or establish complete corresponding source.
+the index alone does not include those archives or establish complete corresponding source.
+The collector now copies the four archives into the bundle as `runtime_source_materials`,
+separately from dependency license declarations. Finished-archive validation checks their
+bytes against the policy, in addition to the bundle file hashes.
 
 New source bundles carry the policy and bind its hash in `runtime_source_review`.
 The validator requires exact coverage of the listed inputs and rejects missing policy
@@ -118,3 +121,35 @@ the unresolved decisions; it does not independently derive the inventory from a 
 
 No firmware binaries were copied into the public source tree. No TV access, installation,
 network test against the TV, or binary publication was performed for this audit.
+
+## Collecting the runtime materials
+
+Pass `--runtime-source-root DIRECTORY` to `ci/collect-source-inputs.py` or
+`ci/prepare-source-release.py`. The directory must contain the four exact filenames
+and hashes in `ci/runtime-source-policy.json`; neither command downloads missing files.
+Download GCC and glibc from the recorded source URLs. Prepare the GCC snapshot with
+`python3 ci/runtime_archive.py --input gcc-12.2.0.tar.xz --output gcc-12.2.0-runtime-sources.tar.gz`.
+The script verifies the original archive and removes only 11 recorded Go test fixtures:
+a core dump containing a credential-shaped value, unsafe or deliberately malformed archive
+fixtures, and example test keys. The policy records every omitted path, hash and reason.
+Compiler and libgcc runtime sources remain intact; this snapshot is not the complete Go
+regression-test corpus. Both the original and prepared archive hashes are recorded.
+Generate the two recipe snapshots with
+`git archive --format=tar.gz COMMIT` in clones of the recorded repositories, using
+the full pinned commits in each material's `origin` field. Redirect each archive to
+its listed filename. For Buildroot, pass the recorded exclusion pathspecs after `--`.
+Two absolute symlinks from unrelated target-filesystem templates are represented by
+`omitted_absolute_symlinks` in the policy instead of live links in the archive. Their
+original paths and targets are preserved there; no compiler sources, patches or build
+recipes are removed. A source tree that needs those target templates can recreate the
+two symlinks from that map. The original git commit remains the provenance anchor.
+The collector refuses a hash mismatch.
+
+The Buildroot snapshot carries the GCC patches, glibc recipe and platform configuration;
+the native-toolchain snapshot carries the SDK build recipe. These are recipe snapshots,
+not proof that the entire SDK has been rebuilt from source. They contain no SDK binary
+archive or copied proprietary firmware. The package still needs artifact-specific
+compilation-condition review and LG-library classification before binary publication.
+
+The dormant release workflow still needs runtime-source provisioning and the new
+`--runtime-source-root` argument before it can be enabled; this change does not enable it.

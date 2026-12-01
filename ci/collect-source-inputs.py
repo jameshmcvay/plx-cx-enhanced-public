@@ -19,7 +19,7 @@ import tempfile
 
 import deps as deps_module
 from rust_toolchain import TARGET, pinned
-from runtime_sources import POLICY_PATH, blockers, review_record
+from runtime_sources import POLICY_PATH, blockers, review_record, material_records
 from source_bundle import canonical, digest, fail, read_regular, scan, write_archive
 
 
@@ -62,6 +62,8 @@ def main():
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--archive-root', type=Path, required=True,
                         help='checkout holding existing pinned vendor downloads; no downloads performed')
+    parser.add_argument('--runtime-source-root', type=Path, required=True,
+                        help='directory containing the four checksum-pinned runtime source/recipe archives')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--rust-toolchain', default=pinned(),
                         help='default: the channel of rust-modules/rust-toolchain.toml (or $RUST_TOOLCHAIN)')
@@ -70,6 +72,14 @@ def main():
     root, output = args.root.resolve(), args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     source_rows, deps = [], []
+    runtime_policy = json.loads((root / POLICY_PATH).read_bytes())
+    runtime_materials = material_records(runtime_policy)
+    for row in runtime_policy['source_materials']:
+        data, _ = read_regular(args.runtime_source_root.resolve(), row['path'])
+        if digest(data) != row['sha256']:
+            fail('runtime source archive checksum mismatch: ' + row['path'])
+        (output / row['path']).write_bytes(data)
+        source_rows.append(dict(row, bytes=len(data), checksum='PASS'))
     # Every dependency the manifest marks `bundled` rides the source bundle with its exact
     # upstream inputs (FFmpeg and Sentry Native, the statically contained libass font stack, the
     # nanosvg headers), not URL offers. The archives are read from the cache the build filled
@@ -184,6 +194,7 @@ def main():
                                  'ndk': 'Record exact final build identity before bundle creation',
                                  'configuration': 'Record actual RELEASE/FLAVOR/features before bundle creation'},
             'dependencies': deps,
+            'runtime_source_materials': runtime_materials,
             'runtime_source_review': review_record((root / POLICY_PATH).read_bytes()),
             'excluded_inputs': blockers()}
     (output / 'source-inputs.json').write_bytes(canonical(spec) + b'\n')

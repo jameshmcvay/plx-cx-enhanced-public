@@ -23,6 +23,13 @@ def validate_policy(policy):
     require(policy.get('release_clearance') == 'BLOCKED', 'reference audit cannot grant release clearance')
     require(sha(policy.get('audited_ipk_sha256')), 'missing audited package hash')
     require(sha(policy.get('audited_build_commit'), 40), 'missing audited build commit')
+    materials = policy.get('source_materials', [])
+    require(len({x['path'] for x in materials}) == len(materials), 'duplicate material path')
+    for entry in materials:
+        name = entry['path']
+        require(bool(name) and name not in {'.', '..'} and '/' not in name and '\\' not in name,
+                'unsafe material path')
+        require(sha(entry.get('sha256')), 'missing material archive pin')
     components = policy.get('components', {})
     require(set(components) == {'gcc', 'glibc'}, 'missing runtime source component')
     for component in components.values():
@@ -83,8 +90,29 @@ def validate_bundle_review(contents, manifest):
     require(POLICY_PATH in contents, 'missing source policy')
     require(manifest.get('runtime_source_review') == review_record(contents[POLICY_PATH]),
             'missing or incorrect source-policy binding')
+    policy = json.loads(contents[POLICY_PATH])
+    if b'material_records' in contents.get('ci/collect-source-inputs.py', b''):
+        require(bool(policy.get('source_materials')), 'runtime material policy omitted')
+    validate_materials(contents, manifest, policy)
     excluded = manifest.get('excluded_inputs', [])
     for component in [RUNTIME_COMPONENT, LG_COMPONENT]:
         rows = [r for r in excluded if r.get('component') == component]
         require(len(rows) == 1 and rows[0].get('status') == 'BLOCKED',
                 component + ' must remain explicitly blocked')
+
+
+def material_records(policy):
+    """Name the actual source archives separately from license-cleared dependencies."""
+    validate_policy(policy)
+    return [{'path': 'dependencies/runtime-audit/' + row['path'], 'sha256': row['sha256']}
+            for row in policy.get('source_materials', [])]
+
+
+def validate_materials(contents, manifest, policy):
+    expected = material_records(policy)
+    require(manifest.get('runtime_source_materials', []) == expected,
+            'missing or incorrect runtime source materials')
+    for row in expected:
+        data = contents.get(row['path'])
+        require(data is not None and hashlib.sha256(data).hexdigest() == row['sha256'],
+                'missing or altered runtime material: ' + row['path'])

@@ -57,12 +57,24 @@ def main():
             sources.append({'path': destination, 'sha256': digest(data)})
         dep['sources'] = sources
         deps.append(dep)
+    for entry in spec.get('runtime_source_materials', []):
+        destination = entry['path']
+        prefix = 'dependencies/runtime-audit/'
+        if not destination.startswith(prefix):
+            fail('runtime material outside its namespace')
+        name = destination[len(prefix):]
+        safe_name(name)
+        data, mode = read_regular(args.dependency_root.resolve(), name)
+        if digest(data) != entry['sha256'] or destination in contents:
+            fail('wrong or duplicate runtime material: ' + name)
+        contents[destination] = data, mode
     files = {name: {'sha256': digest(data), 'mode': mode} for name, (data, mode) in contents.items()}
     manifest = {'schema': SCHEMA, 'license': 'GPL-3.0-or-later',
                 'git_commit': git(root, 'rev-parse', 'HEAD').decode().strip(),
                 'snapshot_sha256': snapshot(files), 'files': files, 'dependencies': deps,
                 'build_environment': spec['build_environment'],
                 'excluded_inputs': spec.get('excluded_inputs', []),
+                'runtime_source_materials': spec.get('runtime_source_materials', []),
                 'runtime_source_review': spec.get('runtime_source_review'),
                 'omitted_optional_files': {'docs/plex-openapi.json':
                     'Optional upstream API reference; not required for build; credential-shaped examples omitted',
