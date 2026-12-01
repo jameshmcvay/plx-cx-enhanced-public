@@ -121,3 +121,13 @@ or a decision that binary distribution is cleared. See [the runtime audit](cx-ru
 Review ARM build/package and corresponding-source readiness before any binary release. Do not flip either private repository public. Before any approved push, recheck the exact
 committed tree, new history since this audit, remote target and publication notices. The counts
 above deliberately identify the reviewed snapshots rather than claiming to describe future commits.
+
+## Public-source device acceptance — 1 December 2026
+
+[Recorded device acceptance](cx-public-device-acceptance.md) covers DTS, Dolby
+Vision, seeking/chapters, version and track selection, automatic enhancement
+application and countdown cancellation on the existing CX setup. The tested
+local package adds the private DTS payload; public app files were compared and
+matched, but this is not fresh provisioning or DTS qualification of the bare
+public download. Rollback and reinstall preserved settings. Distribution and
+workflow gates below remain separate from this device evidence.
