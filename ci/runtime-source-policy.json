@@ -347,9 +347,57 @@
   "release_clearance": "BLOCKED",
   "source_materials": [
     {
-      "path": "gcc-12.2.0.tar.xz",
-      "sha256": "e549cf9cf3594a00e27b6589d4322d70e0720cdd213f39beb4181e06926230ff",
-      "origin": "https://gcc.gnu.org/pub/gcc/releases/gcc-12.2.0/gcc-12.2.0.tar.xz"
+      "path": "gcc-12.2.0-runtime-sources.tar.gz",
+      "sha256": "b240c744f422300cd3b2f6553db9542abb90a945d04d966427bf59de38434da7",
+      "origin": "https://gcc.gnu.org/pub/gcc/releases/gcc-12.2.0/gcc-12.2.0.tar.xz",
+      "upstream_archive_sha256": "e549cf9cf3594a00e27b6589d4322d70e0720cdd213f39beb4181e06926230ff",
+      "omitted_test_fixtures": {
+        "gcc-12.2.0/libgo/go/debug/elf/testdata/hello-world-core.gz": {
+          "reason": "credential pattern found in: gcc-12.2.0/libgo/go/debug/elf/testdata/hello-world-core.gz:uncompressed",
+          "sha256": "6cbaef86ba040903e15c351f17988579dc20cc69557dff723938bed5f71d29f1"
+        },
+        "gcc-12.2.0/libgo/go/archive/zip/testdata/symlink.zip": {
+          "reason": "nested zip symlink forbidden: gcc-12.2.0/libgo/go/archive/zip/testdata/symlink.zip",
+          "sha256": "c871234a8d0c8787eacb357e53245d6663803fef1750518204a1aa97ec321f62"
+        },
+        "gcc-12.2.0/libgo/go/archive/tar/testdata/gnu-incremental.tar": {
+          "reason": "special nested member forbidden: gcc-12.2.0/libgo/go/archive/tar/testdata/gnu-incremental.tar",
+          "sha256": "675b784cae33a0a4856b66b1752a3892455b983f505d3e27505b07a525d61055"
+        },
+        "gcc-12.2.0/libgo/go/archive/tar/testdata/pax-global-records.tar": {
+          "reason": "unsafe archive path: ",
+          "sha256": "e4e6b8700915613e10edbfe16f31c8d3edfd80603fa4f12fd6eeee5881cbd881"
+        },
+        "gcc-12.2.0/libgo/go/archive/tar/testdata/gnu-sparse-big.tar": {
+          "reason": "nested member too large: gcc-12.2.0/libgo/go/archive/tar/testdata/gnu-sparse-big.tar",
+          "sha256": "027bb1a0d7f778fde347be353b1920141bc4d4d2da6828ace084cb339787fd17"
+        },
+        "gcc-12.2.0/libgo/go/archive/tar/testdata/writer-big-long.tar": {
+          "reason": "nested member too large: gcc-12.2.0/libgo/go/archive/tar/testdata/writer-big-long.tar",
+          "sha256": "36edba10087c389ffab0200dbf56013237af1ec8867a2442187c7147d899e7e4"
+        },
+        "gcc-12.2.0/libgo/go/archive/tar/testdata/writer-big.tar": {
+          "reason": "nested member too large: gcc-12.2.0/libgo/go/archive/tar/testdata/writer-big.tar",
+          "sha256": "5a0bee74a7bd0caa1d572ff1ae58c3c79310c8fc646a5e84fb5e1eea488ea4b5"
+        },
+        "gcc-12.2.0/libgo/go/archive/tar/testdata/hdr-only.tar": {
+          "reason": "special nested member forbidden: gcc-12.2.0/libgo/go/archive/tar/testdata/hdr-only.tar",
+          "sha256": "065f7d6cdcebbb9a2a0afbac24849165d1fe83872550b0abad9460520854ad4d"
+        },
+        "gcc-12.2.0/libgo/go/compress/bzip2/testdata/fail-issue5747.bz2": {
+          "reason": "unreadable compressed source: gcc-12.2.0/libgo/go/compress/bzip2/testdata/fail-issue5747.bz2",
+          "sha256": "82afc498aaf9ffc73dc3cdc4fef609386d3e3f8c84aa6c73cc8b259f3d60186d"
+        },
+        "gcc-12.2.0/libgo/go/crypto/tls/example_test.go": {
+          "reason": "credential pattern found in: gcc-12.2.0/libgo/go/crypto/tls/example_test.go",
+          "sha256": "5c76081732bd28fcbd939291113719827f49ef0f64ac2250a28948314dab8a5e"
+        },
+        "gcc-12.2.0/libgo/go/crypto/tls/testdata/example-key.pem": {
+          "reason": "credential pattern found in: gcc-12.2.0/libgo/go/crypto/tls/testdata/example-key.pem",
+          "sha256": "4280dcaf02ddf203cc1e3179b872f2e2f130662437b2f525bb24dfab4e7fade3"
+        }
+      },
+      "preparation": "python3 ci/runtime_archive.py --input gcc-12.2.0.tar.xz --output gcc-12.2.0-runtime-sources.tar.gz"
     },
     {
       "path": "glibc.tar.gz",

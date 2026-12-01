@@ -61,6 +61,24 @@ class BundleTests(unittest.TestCase):
         self.write()
         return validate(self.path, **kwargs)
 
+    def test_gcc_snapshot_rejects_wrong_upstream_without_overwriting_output(self):
+        from runtime_archive import prepare
+        source, output = self.root / 'input.tar.gz', self.root / 'output.tar.gz'
+        source.write_bytes(b'wrong source')
+        output.write_bytes(b'keep existing')
+        with self.assertRaisesRegex(ValueError, 'wrong upstream'):
+            prepare(source, output, {'upstream_archive_sha256': '0' * 64})
+        self.assertEqual(output.read_bytes(), b'keep existing')
+
+    def test_gcc_snapshot_cannot_omit_runtime_sources(self):
+        from runtime_archive import prepare
+        source, output = self.root / 'input.tar.gz', self.root / 'output.tar.gz'
+        source.write_bytes(b'fixture source')
+        with self.assertRaisesRegex(ValueError, 'only recorded Go test fixtures'):
+            prepare(source, output, {'upstream_archive_sha256': digest(source.read_bytes()),
+                                    'omitted_test_fixtures': {'gcc-12.2.0/libgcc/libgcc2.c': {}}})
+        self.assertFalse(output.exists())
+
     def test_runtime_materials_cannot_be_omitted(self):
         from runtime_sources import POLICY_PATH, review_record
         self.add_runtime_review()

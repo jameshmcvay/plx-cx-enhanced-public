@@ -127,7 +127,14 @@ network test against the TV, or binary publication was performed for this audit.
 Pass `--runtime-source-root DIRECTORY` to `ci/collect-source-inputs.py` or
 `ci/prepare-source-release.py`. The directory must contain the four exact filenames
 and hashes in `ci/runtime-source-policy.json`; neither command downloads missing files.
-GCC and glibc use the recorded source URLs. Generate the two recipe snapshots with
+Download GCC and glibc from the recorded source URLs. Prepare the GCC snapshot with
+`python3 ci/runtime_archive.py --input gcc-12.2.0.tar.xz --output gcc-12.2.0-runtime-sources.tar.gz`.
+The script verifies the original archive and removes only 11 recorded Go test fixtures:
+a core dump containing a credential-shaped value, unsafe or deliberately malformed archive
+fixtures, and example test keys. The policy records every omitted path, hash and reason.
+Compiler and libgcc runtime sources remain intact; this snapshot is not the complete Go
+regression-test corpus. Both the original and prepared archive hashes are recorded.
+Generate the two recipe snapshots with
 `git archive --format=tar.gz COMMIT` in clones of the recorded repositories, using
 the full pinned commits in each material's `origin` field. Redirect each archive to
 its listed filename. For Buildroot, pass the recorded exclusion pathspecs after `--`.
