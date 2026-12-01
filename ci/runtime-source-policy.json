@@ -1,0 +1,348 @@
+{
+  "schema": 1,
+  "audited_ipk_sha256": "257c033c9fb98fa5d04d35952c85e668802e79f0fdd48d294d26327dff43f701",
+  "audited_build_commit": "d70bb1c77b41d57a940014d637f62c73afd18d1c",
+  "scope": "Reference audit only: selected archive members and startup inputs, not an attestation of any future binary. Source archive hashes locate evidence; archives are not included by this index.",
+  "components": {
+    "gcc": {
+      "version": "12.2.0",
+      "source_archive_sha256": "e549cf9cf3594a00e27b6589d4322d70e0720cdd213f39beb4181e06926230ff",
+      "source_url": "https://gcc.gnu.org/pub/gcc/releases/gcc-12.2.0/gcc-12.2.0.tar.xz",
+      "files": {
+        "libgcc/config/arm/lib1funcs.S": {
+          "sha256": "02fe72350f0f27f1af2c2f3cb859e29abc715f696a68287dcb59e793c39101ef",
+          "permission_notice": "GCC runtime exception 3.1",
+          "decision": "CONDITIONS_REVIEW_REQUIRED"
+        },
+        "libgcc/config/arm/bpabi.S": {
+          "sha256": "8c89c58d1175f78529ec019762131520ff135ae8bde927129fa49c680dd9f8b1",
+          "permission_notice": "GCC runtime exception 3.1",
+          "decision": "CONDITIONS_REVIEW_REQUIRED"
+        },
+        "libgcc/config/arm/ieee754-df.S": {
+          "sha256": "36ade3b5fede53ea84f0fc8eecd5d7726001bfa355515a6c97896f027a62f7b9",
+          "permission_notice": "GCC runtime exception 3.1",
+          "decision": "CONDITIONS_REVIEW_REQUIRED"
+        },
+        "libgcc/config/arm/ieee754-sf.S": {
+          "sha256": "8ca4b2b6fe5f01354b1e2e9db9155fa93f47a288ed4a318324bd1811fa8d16ec",
+          "permission_notice": "GCC runtime exception 3.1",
+          "decision": "CONDITIONS_REVIEW_REQUIRED"
+        },
+        "libgcc/libgcc2.c": {
+          "sha256": "4051e1950496354f87c35cc92840c5b7141f5cc8cbf1723aed40ff73af765959",
+          "permission_notice": "GCC runtime exception 3.1",
+          "decision": "CONDITIONS_REVIEW_REQUIRED"
+        },
+        "libgcc/crtstuff.c": {
+          "sha256": "564c9d0c375a494203d6885cd37b8fc22e21fa609dc511497dfb07d44639bf4f",
+          "permission_notice": "GCC runtime exception 3.1",
+          "decision": "CONDITIONS_REVIEW_REQUIRED"
+        }
+      }
+    },
+    "glibc": {
+      "version": "ddbe4400ebed0b7fb34e989a3ac7a73a71669bf9",
+      "source_archive_sha256": "33fdcbc103f02ff1088f1bd3448d67885e7e4c0abf47eda53dc3bc4015111a60",
+      "source_url": "https://github.com/openlgtv/glibc/archive/ddbe4400ebed0b7fb34e989a3ac7a73a71669bf9.tar.gz",
+      "files": {
+        "ports/sysdeps/unix/sysv/linux/arm/aeabi_read_tp.S": {
+          "sha256": "7421769ae12f38c79d25dbc2970909d7e6a7b97ffc44fd3d5cd59630ad6e89f2",
+          "permission_notice": "glibc additional compiled-link permission",
+          "decision": "CONDITIONS_REVIEW_REQUIRED"
+        },
+        "stdlib/atexit.c": {
+          "sha256": "85214e04f2094b8de9744736b5f43eb09ae7486dbf251c8c0bf796ca4410a894",
+          "permission_notice": "glibc additional compiled-link permission",
+          "decision": "CONDITIONS_REVIEW_REQUIRED"
+        },
+        "csu/elf-init.c": {
+          "sha256": "a5ede9871089207c1fdddbf3f562c73f9cb581dcb19a3dd07b0e7e920b9ef784",
+          "permission_notice": "glibc additional compiled-link permission",
+          "decision": "CONDITIONS_REVIEW_REQUIRED"
+        },
+        "io/fstat64.c": {
+          "sha256": "570bb2b1dd66516de1a6023113ba7e3b8114fa18caaefe2ce05f003dca7daa23",
+          "permission_notice": "glibc additional compiled-link permission",
+          "decision": "CONDITIONS_REVIEW_REQUIRED"
+        },
+        "io/fstatat.c": {
+          "sha256": "97e465556fcf7a4e68f26102d3b91bf6dd7401810138b552df5aa21b45a0a6d3",
+          "permission_notice": "glibc additional compiled-link permission",
+          "decision": "CONDITIONS_REVIEW_REQUIRED"
+        },
+        "io/fstatat64.c": {
+          "sha256": "2d440cdbeefc862a7511d9fcadc78a73379c40a6d9864a126170f23c298a3ff3",
+          "permission_notice": "glibc additional compiled-link permission",
+          "decision": "CONDITIONS_REVIEW_REQUIRED"
+        },
+        "io/lstat64.c": {
+          "sha256": "6424a66f35cfac911b191d3a6d0414572f5d1a74ebaad65cfa0e3965b92da7a1",
+          "permission_notice": "glibc additional compiled-link permission",
+          "decision": "CONDITIONS_REVIEW_REQUIRED"
+        },
+        "io/stat64.c": {
+          "sha256": "547b70847ad968a5d5e176b97bb52f6a2adcb43b65d864a7d32e1aa9b6fbb9ff",
+          "permission_notice": "glibc additional compiled-link permission",
+          "decision": "CONDITIONS_REVIEW_REQUIRED"
+        },
+        "ports/sysdeps/arm/elf/start.S": {
+          "sha256": "43267605fb6693ee1e9684f772d9e9972a46ae82dc1d0925a78ca86f01bdebee",
+          "permission_notice": "glibc additional compiled-link permission",
+          "decision": "CONDITIONS_REVIEW_REQUIRED"
+        },
+        "ports/sysdeps/arm/initfini.c": {
+          "sha256": "477e8d1290256aba3c5e2edb1e1ad5039cad3356077cf5d041a175aa09679e6a",
+          "permission_notice": "glibc additional compiled-link permission",
+          "decision": "CONDITIONS_REVIEW_REQUIRED"
+        }
+      }
+    }
+  },
+  "observed_archive_members": {
+    "libgcc.a": [
+      "_aeabi_ldivmod.o",
+      "_aeabi_uldivmod.o",
+      "_arm_addsubdf3.o",
+      "_arm_addsubsf3.o",
+      "_ctzdi2.o",
+      "_divsi3.o",
+      "_dvmd_lnx.o",
+      "_fixdfdi.o",
+      "_fixsfdi.o",
+      "_fixunsdfdi.o",
+      "_fixunssfdi.o",
+      "_popcountdi2.o",
+      "_udivmoddi4.o",
+      "_udivsi3.o"
+    ],
+    "libc_nonshared.a": [
+      "aeabi_read_tp.oS",
+      "atexit.oS",
+      "elf-init.oS",
+      "fstat64.oS",
+      "fstatat.oS",
+      "fstatat64.oS",
+      "lstat64.oS",
+      "stat64.oS"
+    ]
+  },
+  "observed_startup_objects": [
+    "Scrt1.o",
+    "crt1.o",
+    "crtbegin.o",
+    "crtbeginS.o",
+    "crtend.o",
+    "crtendS.o",
+    "crti.o",
+    "crtn.o"
+  ],
+  "object_source_mapping": {
+    "libgcc.a:_aeabi_ldivmod.o": [
+      {
+        "component": "gcc",
+        "path": "libgcc/config/arm/lib1funcs.S"
+      },
+      {
+        "component": "gcc",
+        "path": "libgcc/config/arm/bpabi.S"
+      }
+    ],
+    "libgcc.a:_aeabi_uldivmod.o": [
+      {
+        "component": "gcc",
+        "path": "libgcc/config/arm/lib1funcs.S"
+      },
+      {
+        "component": "gcc",
+        "path": "libgcc/config/arm/bpabi.S"
+      }
+    ],
+    "libgcc.a:_arm_addsubdf3.o": [
+      {
+        "component": "gcc",
+        "path": "libgcc/config/arm/lib1funcs.S"
+      },
+      {
+        "component": "gcc",
+        "path": "libgcc/config/arm/ieee754-df.S"
+      }
+    ],
+    "libgcc.a:_arm_addsubsf3.o": [
+      {
+        "component": "gcc",
+        "path": "libgcc/config/arm/lib1funcs.S"
+      },
+      {
+        "component": "gcc",
+        "path": "libgcc/config/arm/ieee754-sf.S"
+      }
+    ],
+    "libgcc.a:_ctzdi2.o": [
+      {
+        "component": "gcc",
+        "path": "libgcc/libgcc2.c"
+      }
+    ],
+    "libgcc.a:_divsi3.o": [
+      {
+        "component": "gcc",
+        "path": "libgcc/config/arm/lib1funcs.S"
+      }
+    ],
+    "libgcc.a:_dvmd_lnx.o": [
+      {
+        "component": "gcc",
+        "path": "libgcc/config/arm/lib1funcs.S"
+      }
+    ],
+    "libgcc.a:_fixdfdi.o": [
+      {
+        "component": "gcc",
+        "path": "libgcc/libgcc2.c"
+      }
+    ],
+    "libgcc.a:_fixsfdi.o": [
+      {
+        "component": "gcc",
+        "path": "libgcc/libgcc2.c"
+      }
+    ],
+    "libgcc.a:_fixunsdfdi.o": [
+      {
+        "component": "gcc",
+        "path": "libgcc/libgcc2.c"
+      }
+    ],
+    "libgcc.a:_fixunssfdi.o": [
+      {
+        "component": "gcc",
+        "path": "libgcc/libgcc2.c"
+      }
+    ],
+    "libgcc.a:_popcountdi2.o": [
+      {
+        "component": "gcc",
+        "path": "libgcc/libgcc2.c"
+      }
+    ],
+    "libgcc.a:_udivmoddi4.o": [
+      {
+        "component": "gcc",
+        "path": "libgcc/libgcc2.c"
+      }
+    ],
+    "libgcc.a:_udivsi3.o": [
+      {
+        "component": "gcc",
+        "path": "libgcc/config/arm/lib1funcs.S"
+      }
+    ],
+    "libc_nonshared.a:aeabi_read_tp.oS": [
+      {
+        "component": "glibc",
+        "path": "ports/sysdeps/unix/sysv/linux/arm/aeabi_read_tp.S"
+      }
+    ],
+    "libc_nonshared.a:atexit.oS": [
+      {
+        "component": "glibc",
+        "path": "stdlib/atexit.c"
+      }
+    ],
+    "libc_nonshared.a:elf-init.oS": [
+      {
+        "component": "glibc",
+        "path": "csu/elf-init.c"
+      }
+    ],
+    "libc_nonshared.a:fstat64.oS": [
+      {
+        "component": "glibc",
+        "path": "io/fstat64.c"
+      }
+    ],
+    "libc_nonshared.a:fstatat.oS": [
+      {
+        "component": "glibc",
+        "path": "io/fstatat.c"
+      }
+    ],
+    "libc_nonshared.a:fstatat64.oS": [
+      {
+        "component": "glibc",
+        "path": "io/fstatat64.c"
+      }
+    ],
+    "libc_nonshared.a:lstat64.oS": [
+      {
+        "component": "glibc",
+        "path": "io/lstat64.c"
+      }
+    ],
+    "libc_nonshared.a:stat64.oS": [
+      {
+        "component": "glibc",
+        "path": "io/stat64.c"
+      }
+    ],
+    "startup:Scrt1.o": [
+      {
+        "component": "glibc",
+        "path": "ports/sysdeps/arm/elf/start.S"
+      }
+    ],
+    "startup:crt1.o": [
+      {
+        "component": "glibc",
+        "path": "ports/sysdeps/arm/elf/start.S"
+      }
+    ],
+    "startup:crtbegin.o": [
+      {
+        "component": "gcc",
+        "path": "libgcc/crtstuff.c"
+      }
+    ],
+    "startup:crtbeginS.o": [
+      {
+        "component": "gcc",
+        "path": "libgcc/crtstuff.c"
+      }
+    ],
+    "startup:crtend.o": [
+      {
+        "component": "gcc",
+        "path": "libgcc/crtstuff.c"
+      }
+    ],
+    "startup:crtendS.o": [
+      {
+        "component": "gcc",
+        "path": "libgcc/crtstuff.c"
+      }
+    ],
+    "startup:crti.o": [
+      {
+        "component": "glibc",
+        "path": "ports/sysdeps/arm/initfini.c"
+      }
+    ],
+    "startup:crtn.o": [
+      {
+        "component": "glibc",
+        "path": "ports/sysdeps/arm/initfini.c"
+      }
+    ]
+  },
+  "lg_specific_interfaces": [
+    "libplayerAPIs.so.1",
+    "libpf-1.0.so.1",
+    "libAcbAPI.so.1"
+  ],
+  "additional_runtime_loaded_interfaces": [
+    "libcurl.so.4",
+    "libcurl.so.5"
+  ],
+  "release_clearance": "BLOCKED"
+}

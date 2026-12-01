@@ -63,6 +63,7 @@ def main():
                 'snapshot_sha256': snapshot(files), 'files': files, 'dependencies': deps,
                 'build_environment': spec['build_environment'],
                 'excluded_inputs': spec.get('excluded_inputs', []),
+                'runtime_source_review': spec.get('runtime_source_review'),
                 'omitted_optional_files': {'docs/plex-openapi.json':
                     'Optional upstream API reference; not required for build; credential-shaped examples omitted',
                     'docs/measurements/': 'Historical raw measurements are not build inputs; originals unchanged'},

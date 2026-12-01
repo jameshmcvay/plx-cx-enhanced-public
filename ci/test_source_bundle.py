@@ -61,6 +61,76 @@ class BundleTests(unittest.TestCase):
         self.write()
         return validate(self.path, **kwargs)
 
+    def test_runtime_policy_cannot_be_omitted_from_new_bundles(self):
+        self.contents['ci/runtime_sources.py'] = (b'# runtime policy validator', 0o644)
+        self.refresh()
+        with self.assertRaisesRegex(ValueError, 'runtime'):
+            self.check()
+
+    def add_runtime_review(self):
+        from runtime_sources import POLICY_PATH, blockers, review_record
+        policy = (Path(__file__).resolve().parents[1] / POLICY_PATH).read_bytes()
+        self.contents[POLICY_PATH] = (policy, 0o644)
+        self.contents['ci/runtime_sources.py'] = (b'# runtime policy validator', 0o644)
+        self.manifest['runtime_source_review'] = review_record(policy)
+        self.manifest['excluded_inputs'] = blockers()
+        self.refresh()
+
+    def test_runtime_review_valid_reference_audit(self):
+        self.add_runtime_review()
+        self.check()
+
+    def test_runtime_review_cannot_clear_or_drop_either_blocker(self):
+        for component in range(2):
+            for change in ['clear', 'drop', 'duplicate']:
+                with self.subTest(component=component, change=change):
+                    self.add_runtime_review()
+                    rows = self.manifest['excluded_inputs']
+                    if change == 'clear':
+                        rows[component]['status'] = 'CLEARED'
+                    elif change == 'drop':
+                        rows.pop(component)
+                    else:
+                        rows.append(dict(rows[component]))
+                    with self.assertRaisesRegex(ValueError, 'runtime review'):
+                        self.check()
+
+    def test_runtime_review_rejects_stale_policy_hash(self):
+        self.add_runtime_review()
+        self.manifest['runtime_source_review']['policy_sha256'] = '0' * 64
+        with self.assertRaisesRegex(ValueError, 'policy binding'):
+            self.check()
+
+    def test_runtime_review_rejects_unmapped_observed_object(self):
+        from runtime_sources import validate_policy
+        self.add_runtime_review()
+        policy = json.loads(self.contents['ci/runtime-source-policy.json'][0])
+        policy['observed_archive_members']['libgcc.a'].append('new-unreviewed.o')
+        with self.assertRaisesRegex(ValueError, 'cover exactly'):
+            validate_policy(policy)
+
+    def test_runtime_review_rejects_unpinned_source_reference(self):
+        from runtime_sources import validate_policy
+        self.add_runtime_review()
+        policy = json.loads(self.contents['ci/runtime-source-policy.json'][0])
+        next(iter(policy['object_source_mapping'].values()))[0]['path'] = 'unreviewed.c'
+        with self.assertRaisesRegex(ValueError, 'no pinned evidence'):
+            validate_policy(policy)
+
+    def test_runtime_review_cannot_grant_release_clearance(self):
+        from runtime_sources import validate_policy
+        self.add_runtime_review()
+        policy = json.loads(self.contents['ci/runtime-source-policy.json'][0])
+        policy['release_clearance'] = 'CLEARED'
+        with self.assertRaisesRegex(ValueError, 'cannot grant'):
+            validate_policy(policy)
+
+    def test_runtime_review_module_and_policy_cannot_both_be_stripped(self):
+        self.contents['ci/source_bundle.py'] = (b'from runtime_sources import validate_bundle_review', 0o644)
+        self.refresh()
+        with self.assertRaisesRegex(ValueError, 'missing policy validator'):
+            self.check()
+
     def test_valid_and_deterministic(self):
         self.check(expected_snapshot=self.manifest['snapshot_sha256'])
         first = self.path.read_bytes()

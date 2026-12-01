@@ -13,6 +13,8 @@ import zipfile
 import zlib
 from pathlib import Path, PurePosixPath
 
+from runtime_sources import validate_bundle_review
+
 SCHEMA = 1
 # SPDX GPL-3.0-or-later plain text, retained verbatim as the project LICENSE.
 GPL_SHA256 = "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0"
@@ -292,6 +294,7 @@ def validate(path, expected_snapshot=None, private_values=()):
     control = contents['ipkroot/ctl/control'].decode()
     if not re.search(r'^License:\s*GPL-3\.0-or-later\s*$', control, re.M):
         fail('control metadata must be GPL-3.0-or-later')
+    validate_bundle_review(contents, manifest)
     dependencies = manifest['dependencies']
     ids = [dep['id'] for dep in dependencies]
     if len(ids) != len(set(ids)):

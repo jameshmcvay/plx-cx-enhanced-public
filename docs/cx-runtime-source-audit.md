@@ -82,11 +82,27 @@ This binds the installed runtime inputs to the published SDK and its pinned reci
 It is not a rebuild of the SDK from source, or proof that arbitrary local SDK modifications
 would retain the same permissions.
 
+## Checked object/source coverage
+
+`ci/runtime-source-policy.json` maps all 30 observed inputs (14 GCC archive members,
+eight glibc archive members and eight startup objects) to 16 pinned source files.
+Each file records its SHA-256, permission notice and unresolved conditions review.
+This is a reference audit of the installer identified above, not an attestation about
+subsequent binaries. The source archive URLs and hashes locate external archives;
+the index does not itself include those archives or establish complete corresponding source.
+
+New source bundles carry the policy and bind its hash in `runtime_source_review`.
+The validator requires exact coverage of the listed inputs and rejects missing policy
+bindings or removal/clearance of either runtime or LG-library blocker. Historical bundles
+that predate this mechanism remain readable. The gate checks internal coverage and preserves
+the unresolved decisions; it does not independently derive the inventory from a new binary.
+
 ## What remains unresolved
 
 1. **Artifact-specific runtime coverage.** Acquisition and installed-SDK identity are now
-   evidenced. Finish the per-member source/permission mapping and preserve its build conditions
-   in the release materials before changing the source collector's runtime status to cleared.
+   evidenced, and the reference per-member source mapping is recorded. Resolve the permission
+   conditions for the actual compilation, revalidate coverage against the release artifact,
+   and preserve its build conditions in the release materials before considering clearance.
    Do not treat the mere presence of a GCC exception text as a blanket clearance.
 2. **LG-specific libraries.** `libplayerAPIs.so.1` and `libpf-1.0.so.1` appear in the actual
    dynamic dependency list. ACB is opened at runtime in `src/video_plane.c`, so `DT_NEEDED`
