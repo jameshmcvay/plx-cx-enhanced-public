@@ -26,3 +26,6 @@ jobs:
         run: |
           python3 ci/test_source_bundle.py
           python3 ci/test_ci_workflows.py
+          python3 ci/test_runtime_provision.py
+      - name: Verify runtime sources from upstream on a clean runner
+        run: python3 ci/runtime_provision.py --output "$RUNNER_TEMP/runtime-sources"

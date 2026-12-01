@@ -643,7 +643,8 @@ jobs:
           [[ "$label" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-nightly-[0-9]{8}|-rc\.[1-9][0-9]*)?$ ]] \
             || { echo "::error::cannot name the source bundle: got version label '$label' from $ipk"; exit 1; }
           source="pkg/plxnative-source-$label.tar.gz"
-          python3 ci/prepare-source-release.py --inputs "$RUNNER_TEMP/gpl-source-inputs" \
+          python3 ci/runtime_provision.py --output "$RUNNER_TEMP/runtime-sources"
+          python3 ci/prepare-source-release.py --runtime-source-root "$RUNNER_TEMP/runtime-sources" --inputs "$RUNNER_TEMP/gpl-source-inputs" \
             --output "$source" --rust-toolchain "$RUST_TOOLCHAIN" --binary "$ipk" --private-values "$private_values"
           snapshot=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["source_snapshot_sha256"])' "$source.release.json")
           python3 ci/verify-source-rebuild.py "$source" --expect-snapshot "$snapshot" \

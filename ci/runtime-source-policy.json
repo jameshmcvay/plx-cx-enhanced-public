@@ -397,17 +397,31 @@
           "sha256": "4280dcaf02ddf203cc1e3179b872f2e2f130662437b2f525bb24dfab4e7fade3"
         }
       },
-      "preparation": "python3 ci/runtime_archive.py --input gcc-12.2.0.tar.xz --output gcc-12.2.0-runtime-sources.tar.gz"
+      "preparation": "python3 ci/runtime_archive.py --input gcc-12.2.0.tar.xz --output gcc-12.2.0-runtime-sources.tar.gz",
+      "acquisition": {
+        "kind": "gcc-snapshot",
+        "url": "https://gcc.gnu.org/pub/gcc/releases/gcc-12.2.0/gcc-12.2.0.tar.xz",
+        "name": "gcc-12.2.0.tar.xz"
+      }
     },
     {
       "path": "glibc.tar.gz",
       "sha256": "33fdcbc103f02ff1088f1bd3448d67885e7e4c0abf47eda53dc3bc4015111a60",
-      "origin": "https://github.com/openlgtv/glibc/archive/ddbe4400ebed0b7fb34e989a3ac7a73a71669bf9.tar.gz"
+      "origin": "https://github.com/openlgtv/glibc/archive/ddbe4400ebed0b7fb34e989a3ac7a73a71669bf9.tar.gz",
+      "acquisition": {
+        "kind": "download",
+        "url": "https://github.com/openlgtv/glibc/archive/ddbe4400ebed0b7fb34e989a3ac7a73a71669bf9.tar.gz"
+      }
     },
     {
       "path": "native-toolchain-recipes.tar.gz",
       "sha256": "2c52738753167a576ec0069ddb5905e32aab6c9de0a6836a72c7d000cf086495",
-      "origin": "git archive --format=tar.gz a2787d6c9607f70a5946454fcd06d99909a7a604 in https://github.com/webosbrew/native-toolchain"
+      "origin": "git archive --format=tar.gz a2787d6c9607f70a5946454fcd06d99909a7a604 in https://github.com/webosbrew/native-toolchain",
+      "acquisition": {
+        "kind": "git",
+        "url": "https://github.com/webosbrew/native-toolchain",
+        "commit": "a2787d6c9607f70a5946454fcd06d99909a7a604"
+      }
     },
     {
       "path": "buildroot-recipes.tar.gz",
@@ -416,6 +430,11 @@
       "omitted_absolute_symlinks": {
         "board/canaan/k210-soc/rootfs_overlay/init": "/sbin/init",
         "package/skeleton-init-openrc/skeleton/etc/runlevels/default/sysv-rcs": "/etc/init.d/sysv-rcs"
+      },
+      "acquisition": {
+        "kind": "git",
+        "url": "https://github.com/openlgtv/buildroot-nc4",
+        "commit": "79af0e655b4ae9252a93ec55a2cd786b335c4a6c"
       }
     }
   ]
