@@ -151,5 +151,9 @@ not proof that the entire SDK has been rebuilt from source. They contain no SDK 
 archive or copied proprietary firmware. The package still needs artifact-specific
 compilation-condition review and LG-library classification before binary publication.
 
-The dormant release workflow still needs runtime-source provisioning and the new
-`--runtime-source-root` argument before it can be enabled; this change does not enable it.
+`python3 ci/runtime_provision.py --output DIRECTORY` acquires and prepares all four
+materials from the pinned upstream archives and commits, using the existing dependency
+downloader. A correct prepared material is reused; altered downloads or outputs fail
+checksum validation. The public source-audit job exercises this on a clean Linux runner.
+The dormant release workflow now provisions this directory and passes it to source
+collection, but remains disabled pending the other release requirements.

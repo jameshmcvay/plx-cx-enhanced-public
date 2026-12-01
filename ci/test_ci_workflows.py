@@ -1262,6 +1262,8 @@ class PublicStagingWorkflows(unittest.TestCase):
         self.assertIn("timeout-minutes: 10", workflow)
         self.assertIn("persist-credentials: false", workflow)
         self.assertIn("python3 ci/test_source_bundle.py", workflow)
+        self.assertIn("python3 ci/test_runtime_provision.py", workflow)
+        self.assertIn("python3 ci/runtime_provision.py", workflow)
         self.assertIn("python3 ci/test_ci_workflows.py", workflow)
         jobs = workflow.split("\njobs:\n", 1)[1]
         self.assertEqual(re.findall(r"(?m)^  ([A-Za-z0-9_-]+):\s*$", jobs), ["source-audit"])
