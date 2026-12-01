@@ -12,10 +12,13 @@ available for the versions and contributions originally offered under them; thei
 is preserved in `licenses/PlxNative-historical-MIT.txt`. The GPL election does not revoke old grants.
 Trademark guidance is separate in `TRADEMARKS.md` and does not narrow the copyright license.
 
-The LG webOS runtime libraries the application calls (Starfish, ACB, libpf, Mali GLES and
-LG's SDL/Wayland/Luna forks) ship with the television's firmware and are never redistributed
-here; they are treated as System Libraries under GPL section 1. No custom linking permission
-has been granted or is needed.
+The public installer does not bundle the LG webOS runtime libraries it calls (including
+Starfish, ACB and libpf). Their absence from the installer alone does not establish that each
+qualifies as a System Library under GPL section 1. That classification and the matching
+source/distribution basis remain release-review items; this document does not grant an
+additional linking exception. See [the runtime-source evidence](docs/cx-runtime-source-audit.md)
+for the distinction between bundled runtime objects, ordinary platform libraries and
+LG-specific interfaces, and the evidence still needed before binary publication.
 
 Before conveying a binary, publish its matching complete source bundle and build instructions
 next to that binary, at no additional charge, with clear version-specific directions. Retain the

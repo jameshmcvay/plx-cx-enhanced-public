@@ -19,6 +19,7 @@ import tempfile
 
 import deps as deps_module
 from rust_toolchain import TARGET, pinned
+from runtime_sources import POLICY_PATH, blockers, review_record
 from source_bundle import canonical, digest, fail, read_regular, scan, write_archive
 
 
@@ -183,11 +184,8 @@ def main():
                                  'ndk': 'Record exact final build identity before bundle creation',
                                  'configuration': 'Record actual RELEASE/FLAVOR/features before bundle creation'},
             'dependencies': deps,
-            'excluded_inputs': [
-                {'component': 'glibc/GCC runtime source closure', 'status': 'BLOCKED',
-                 'reason': 'Exact linked runtime objects and source/exception coverage require final linker and toolchain evidence.'},
-                {'component': 'LG firmware/sysroot', 'status': 'BLOCKED',
-                 'reason': 'Proprietary firmware not copied; source acquisition does not establish GPL exclusion/distribution basis.'}]}
+            'runtime_source_review': review_record((root / POLICY_PATH).read_bytes()),
+            'excluded_inputs': blockers()}
     (output / 'source-inputs.json').write_bytes(canonical(spec) + b'\n')
     (output / 'source-collection.json').write_bytes(canonical(source_rows) + b'\n')
     print(json.dumps({'source_inputs': str(output / 'source-inputs.json'), 'archives': source_rows,

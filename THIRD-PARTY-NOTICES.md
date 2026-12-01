@@ -505,9 +505,10 @@ enable it) — verified absent from the binary. `rustc-literal-escaper`, `proc_m
 - **GCC runtime startup objects** (`crtbegin.o`, `crtend.o`) from the webOS NDK's GCC 12.2.0.
   Licence: GPL-3.0-or-later **WITH GCC-exception-3.1**. The GCC Runtime Library Exception
   permits distributing eligible compilation output under the application terms; the exception
-  text is supplied as `licenses/GCC-exception-3.1.txt`. Like the glibc startup objects, these are
-  part of the NDK's compiler and C runtime (webosbrew native-toolchain) and are System Libraries
-  under GPL section 1.
+  text is supplied as `licenses/GCC-exception-3.1.txt`. Eligibility for the actual compilation
+  remains under review. The [runtime-source audit](docs/cx-runtime-source-audit.md) records
+  the startup objects and archive members observed across all seven packaged ELFs, their
+  source notices, and the remaining conditions; inclusion in the NDK alone is not clearance.
 - **PlxNative auxv compatibility seam** (`src/compat/getauxval.c`), GPL-3.0-or-later. It supplies a bounded immutable process snapshot for the Rust runtime. Project-local linker guards exclude the old NDK `libglibc_polyfills.a` from every newly built ELF.
 
 ### 2.6 Native crash capture
@@ -576,9 +577,11 @@ decline to guess one:
   driver). Proprietary; no published licence located.
 - `libAcbAPI.so.1`, `libplayerAPIs.so.1` (StarfishMediaAPIs), `libpf-1.0.so.1` — LG proprietary
   media components of webOS. No published licence located. PlxNative uses locally declared
-  interoperability interfaces; the owner has closed the review of their provenance and GPL/platform
-  basis, treating them as GPL-3.0 section 1 System Libraries never redistributed with the
-  application.
+  interoperability interfaces and does not redistribute these libraries with the application.
+  Their GPL section 1 System Library classification and source/distribution basis remain
+  unresolved release-review items. See the [runtime-source audit](docs/cx-runtime-source-audit.md);
+  omission from the installer alone does not establish that classification.
+
 **Historical NDK archive:** pre-migration builds included `libglibc_polyfills.a`, whose licence was not established. It is excluded from new linker inputs. This does not grant permission for previously distributed copies.
 
 **Non-affiliation.** PlxNative is an independent, unofficial application. It is not affiliated
